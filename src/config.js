@@ -13,6 +13,10 @@ const number = (value, fallback) => {
   return value !== undefined && value !== '' && Number.isFinite(n) && n >= 0 ? n : fallback;
 };
 
+// The official VeilCheck token (VEILCK) on Robinhood Chain
+export const OFFICIAL_TOKEN = '0xf41d44ffe0ed449219a4bcbc8259d1a1d536537b';
+export const tokenAddress = (set, live) => (live && !/^0x[0-9a-f]{40}$/i.test(set) ? OFFICIAL_TOKEN : set);
+
 export const config = {
   port: number(env.PORT, 3000),
   host: env.HOST || '127.0.0.1',
@@ -24,9 +28,9 @@ export const config = {
   aiEnabled: env.AI_ENABLED === 'true' || Boolean(env.ANTHROPIC_API_KEY),
   aiModel: env.AI_MODEL || 'claude-opus-5-5',
   aiDailyUsd: number(env.AI_DAILY_USD, 1),
-  // Holder perks are planned. They stay off until HOLDER_TOKEN is set. See "Holder perks" in the README.
+  // The live site always uses the official token, unless HOLDER_TOKEN holds another full address. On your own computer, holder perks stay off until HOLDER_TOKEN is set.
   token: {
-    address: (env.HOLDER_TOKEN || '').trim(),
+    address: tokenAddress((env.HOLDER_TOKEN || '').trim(), env.NODE_ENV === 'production'),
     minimumEth: number(env.HOLDER_MINIMUM_ETH, 0.015),
     practicePrice: number(env.PRACTICE_PRICE, 0), // only for npm run rehearsal
     votesFile: env.VOTES_FILE || join(ROOT, 'content', 'votes.json'),

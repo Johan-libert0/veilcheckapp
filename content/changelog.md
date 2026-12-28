@@ -8,6 +8,11 @@ You'll find the latest change first. To see what we're working towards, read the
 
 ## 28 December 2026
 
+### The VeilCheck token
+Link: [See the token proof](/proof)
+What changed: VEILCK is live on Robinhood Chain. Its official contract address is at the top of every page, and holder perks are on.
+What to know: Bulk checks are now for holders. Single checks stay free for everyone.
+
 ### VeilCheck in your terminal
 Link: [Read the guide](/terminal)
 What changed: Run one line in your terminal to check a wallet, its approvals, a token or an address you're about to pay.

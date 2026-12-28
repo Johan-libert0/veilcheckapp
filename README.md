@@ -75,7 +75,7 @@ Key alerts, API keys, bulk checks and voting for holders are built, and stay off
 
 **To switch them on:**
 
-1. Set `HOLDER_TOKEN` to the token's contract address: in the Render dashboard for the live site, or in `.env` on your own computer. The rest is already decided: a minimum of 0.015 ETH worth, 15 bulk checks a day, votes counted by tokens. `.env.example` shows how to change them.
+1. The live site already uses the official token, whose address is in `src/config.js`. On your own computer, set `HOLDER_TOKEN` in `.env`. The rest is already decided: a minimum of 0.015 ETH worth, 15 bulk checks a day, votes counted by tokens. `.env.example` shows how to change them.
 2. Restart the server. It should say `Holder perks: LIVE`. If something is missing or wrong, it says what, and the perks stay off.
 3. Open `/rewards`, compare the contract address with the real one, and sign in with a wallet that holds enough and one that doesn't.
 

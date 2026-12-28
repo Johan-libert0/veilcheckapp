@@ -204,3 +204,12 @@ test('votes can count by tokens held, and can’t be edited once open', async ()
   await t.votes.tick();
   assert.deepEqual((await t.votes.list())[0].result.options.map((o) => o.percent), [25, 75]);
 });
+
+test('the live site always has the official token, and other computers only when it is set', async () => {
+  const { OFFICIAL_TOKEN, tokenAddress } = await import('../src/config.js');
+  const other = `0x${'a'.repeat(40)}`;
+  assert.match(OFFICIAL_TOKEN, /^0x[0-9a-f]{40}$/);
+  for (const unusable of ['', '0x123', 'VEILCK']) assert.equal(tokenAddress(unusable, true), OFFICIAL_TOKEN);
+  assert.equal(tokenAddress(other, true), other);
+  assert.equal(tokenAddress('', false), '');
+});
