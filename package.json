@@ -12,9 +12,7 @@
     "dev": "node --watch server.js",
     "test": "node --test test/*.test.js",
     "build": "node build.js",
-    "key": "node src/key-shape.js",
-    "rehearsal": "node test/rehearsal.js",
-    "launch-check": "node src/launch-check.js"
+    "key": "node src/key-shape.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

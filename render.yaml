@@ -4,7 +4,7 @@ services:
     name: veilcheck
     runtime: node
     plan: free
-    # Before the token launches, switch to permanent storage. This is a paid plan. Change "plan: free" to "plan: starter",
+    # For permanent storage, which is a paid plan, change "plan: free" to "plan: starter",
     # remove the # from the four disk lines, and from the two DATA_DIR lines further down.
     # disk:
     #   name: veilcheck-data

@@ -1,14 +1,14 @@
 ---
 title: Security
-description: How to report a security problem or a fake VeilCheck token privately.
-updated: 27 December 2026
+description: How to report a security problem, and how to spot a site that only pretends to be VeilCheck.
+updated: 28 December 2026
 ---
 
 If you've found a problem that could harm people who use VeilCheck, please tell us before you tell anyone else.
 
 ## How to reach us
 
-Send a private message to [@VeilCheckApp on X](https://x.com/VeilCheckApp). If you can't message us there, post that you need a security contact, and leave out the details.
+[Open an issue on GitHub](https://github.com/Johan-libert0/veilcheckapp/issues) saying that you need a security contact. Anyone can read it, so leave out the details until we've answered.
 
 **Never send a seed phrase, private key or password.** We don't need one to look into anything, and we'll never ask.
 
@@ -18,11 +18,9 @@ Send a private message to [@VeilCheckApp on X](https://x.com/VeilCheckApp). If y
 - The steps that show the problem.
 - What someone could do with it.
 
-## Fake tokens and accounts
+## Fake websites
 
-Tell us about any token, website or account that pretends to be VeilCheck, with a link to it. The only real ones are https://veilcheck.xyz and [@VeilCheckApp](https://x.com/VeilCheckApp). Any official token address appears on our [token proof page](/proof).
-
-We can warn people here, but we can't remove a token from a network or get money back.
+The only real address is https://veilcheck.xyz. Tell us about any website that pretends to be VeilCheck, with a link to it. We can warn people here, but we can't get money back.
 
 ## Testing fairly
 

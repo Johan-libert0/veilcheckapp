@@ -1,7 +1,7 @@
 ---
 title: Terms of use
-description: What you can expect from VeilCheck, what you can't, and the risks of any token.
-updated: 27 December 2026
+description: What you can expect from VeilCheck, what you can't, and the risks that stay with you.
+updated: 28 December 2026
 ---
 
 These terms cover https://veilcheck.xyz and its API. By using them, you agree to these terms. If you don't agree, please don't use them.
@@ -24,20 +24,11 @@ VeilCheck reads public records and tells you whether a public key has been revea
 - Don't try to break or overload the site, get around its limits, or use it to harm or harass people.
 - Don't pretend to be VeilCheck, or change a report or badge and present it as ours.
 
-## Token risks
+## Tokens you look up
 
-<!-- before launch -->
-There's no VeilCheck token today. The plans on this site can change or be dropped, and they aren't an offer. If a token launches, these risks will apply.
-<!-- end -->
-<!-- after launch -->
-The VeilCheck token gives access to the perks on the [Holders Rewards page](/rewards). These risks apply to it.
-<!-- end -->
+A check on a token isn't advice to buy, hold or sell it, and a good result doesn't make it safe.
 
 - **You could lose everything you put in.** A token's price can fall quickly, even to zero, and you may not be able to sell.
-- **We promise no profit.** Don't buy a token because you expect our work to raise its price.
-- **It isn't a share.** It gives no ownership, dividends, or claim on income or assets.
-- **Perks can change or end.** The number of tokens you need moves with the price, and a perk can be paused if a network or price service doesn't answer.
-- **Votes guide us, and don't bind us.** We may be unable to do what wins, for example for technical or legal reasons.
 - **Things can fail.** Contracts, wallets, exchanges and networks can have faults or be attacked. Transactions normally can't be undone.
 - **Rules differ by country.** Buying or holding a token may be restricted or taxed where you live. Check before you act.
 
@@ -55,4 +46,4 @@ The [Privacy section of the Docs](/docs#privacy) explains what we store and for 
 
 ## Changes and contact
 
-When these terms change, we'll update this page and its date. For questions, message [@VeilCheckApp on X](https://x.com/VeilCheckApp). To report a problem, see [Security](/security).
+When these terms change, we'll update this page and its date. For questions, [open an issue on GitHub](https://github.com/Johan-libert0/veilcheckapp/issues). Anyone can read those, so leave out anything private. To report a problem, see [Security](/security).

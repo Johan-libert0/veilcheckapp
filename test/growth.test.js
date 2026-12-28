@@ -1,12 +1,9 @@
-// The Bitcoin check, API keys, key alerts, and the token proof page.
+// The Bitcoin check and key alerts.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createPublicKey, verify } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
-import { createApiKeys } from '../src/api-keys.js';
 import { checkBitcoin, readBitcoinAddress } from '../src/bitcoin.js';
 import { openDb } from '../src/db.js';
-import { buildProof, parseProof } from '../src/proof.js';
 import { createPush, isEndpoint } from '../src/push.js';
 import { createWatch, tokenState } from '../src/watch.js';
 
@@ -45,26 +42,6 @@ test('a Bitcoin key is seen after a spend, from the same key elsewhere, or from 
   await assert.rejects(check(SEGWIT, { [SEGWIT]: null }));
 });
 
-/* API keys */
-test('API keys belong to one wallet, can be replaced, and run out', () => {
-  let now = Date.parse('2027-01-01');
-  const make = (secret, db = openDb(':memory:')) => createApiKeys({ secret, db, now: () => now });
-  const keys = make('secret');
-  const wallet = '0x' + 'ab'.repeat(20);
-  const { key } = keys.make(wallet);
-  assert.equal(keys.who(key), wallet);
-  assert.equal(make('secret').who(key), wallet); // still works if the database is lost
-  assert.equal(make('other').who(key), null);
-  const at = 10;
-  assert.equal(keys.who(key.slice(0, at) + (key[at] === 'A' ? 'B' : 'A') + key.slice(at + 1)), null);
-  assert.equal(keys.who('vc_nope'), null);
-  const next = keys.make(wallet).key;
-  assert.equal(keys.who(key), null);
-  assert.equal(keys.who(next), wallet);
-  now += 91 * 86_400_000;
-  assert.equal(keys.who(next), null);
-});
-
 /* Alerts */
 test('alerts only go to real push services, with a signature they can check', async () => {
   for (const good of ['https://fcm.googleapis.com/fcm/send/abc', 'https://updates.push.services.mozilla.com/wpush/v2/x', 'https://wns2-par02p.notify.windows.com/w/?token=x', 'https://web.push.apple.com/x']) assert.ok(isEndpoint(good), good);
@@ -92,24 +69,19 @@ test('an alert is sent once for a change, never for a gap, and tried again if it
   const db = openDb(':memory:');
   let state = 'unseen';
   let answer = 'sent';
-  let limit = 25;
   const sent = [];
   const watch = createWatch({
-    db, limitFor: async () => limit, log: { error() {} },
+    db, most: 2, log: { error() {} },
     look: async ({ address }) => (address === 'b' ? 'unseen' : state),
     push: { send: async (e) => { if (answer === 'fail') throw new Error('down'); sent.push(e); return answer; } },
   });
   const item = (address, s = 'unseen') => ({ kind: 'wallet', address, state: s });
-  db.putAlert('one', [item('b'), item('a')], null, Date.now());
+  db.putAlert('one', [item('b'), item('a')], Date.now());
   await watch.sweep();
   state = null; // no answer
   await watch.sweep();
   assert.equal(sent.length, 0);
   state = 'seen';
-  limit = 1; // the holder sold: only the first address is still watched
-  await watch.sweep();
-  assert.equal(sent.length, 0);
-  limit = 25;
   answer = 'fail';
   await watch.sweep();
   answer = 'sent';
@@ -117,16 +89,21 @@ test('an alert is sent once for a change, never for a gap, and tried again if it
   await watch.sweep();
   assert.deepEqual(sent, ['one']);
 
-  db.putAlert('new', [item('a', null)], null, Date.now()); // the first look only learns the state
+  db.putAlert('new', [item('a', null)], Date.now()); // the first look only learns the state
   await watch.sweep();
   assert.equal(sent.length, 1);
   assert.equal(db.alerts().find((a) => a.endpoint === 'new').items[0].state, 'seen');
+
+  db.putAlert('long', [item('b'), item('b'), item('a')], Date.now()); // only as many as a list may hold
+  await watch.sweep();
+  assert.equal(sent.length, 1);
+  db.dropAlert('long');
 
   state = 'contract';
   answer = 'gone';
   await watch.sweep();
   assert.equal(db.alertCount(), 0);
-  db.putAlert('old', [item('a')], null, Date.now() - 91 * 86_400_000);
+  db.putAlert('old', [item('a')], Date.now() - 91 * 86_400_000);
   await watch.sweep();
   assert.equal(db.alertCount(), 0);
 });
@@ -140,26 +117,4 @@ test('a token’s state changes with its control, not with the order of the answ
   assert.notEqual(tokenState(result([holder('0x3'), holder('0x1')])), first);
   assert.equal(tokenState(result([], { partial: true })), null);
   assert.equal(tokenState({ ...result([]), silent: ['Robinhood Chain'] }), null);
-});
-
-/* Token proof */
-test('the proof page never guesses, and the published file can be read', async () => {
-  const empty = parseProof(await readFile(new URL('../content/token-proof.json', import.meta.url), 'utf8'));
-  assert.ok(empty.wallets.length > 0);
-  const wallet = '0x' + '12'.repeat(20);
-  const read = async () => JSON.stringify({ supply: '1,000', wallets: [{ name: 'Team', address: wallet, share: '10%' }, { name: 'Bad', address: '0x1' }], liquidity: { link: 'javascript:alert(1)' } });
-  const network = { id: 'robinhood', name: 'Robinhood Chain', explorer: 'https://x' };
-  const token = { address: '0xT', symbol: 'V', supply: async () => 1000n, balance: async () => 125n, format: String };
-  const check = async () => ({ tokens: [{ id: 'robinhood', status: 'none', score: 5, upgradeable: false }] });
-  const keyOf = async () => ({ status: 'unseen' });
-  const live = await buildProof({ read, token, network, check, keyOf });
-  assert.deepEqual([live.wallets[0].holds, live.wallets[0].percent, live.wallets[0].key], ['125', 12.5, 'unseen']);
-  assert.equal(live.wallets[1].address, null);
-  assert.equal(live.liquidity.link, null);
-  assert.equal(live.control.score, 5);
-  const down = async () => { throw new Error('down'); };
-  const silent = await buildProof({ read, token: { ...token, supply: down, balance: down }, network, check: down, keyOf: down });
-  assert.deepEqual([silent.token.supply, silent.wallets[0].holds, silent.wallets[0].percent, silent.wallets[0].key, silent.control], [null, null, null, null, null]);
-  const before = await buildProof({ read, token: null, network, check: down, keyOf });
-  assert.deepEqual([before.token, before.wallets[0].holds, before.wallets[0].key], [null, null, 'unseen']);
 });

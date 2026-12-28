@@ -28,8 +28,8 @@ export async function few(items, workers, work) {
   return results;
 }
 
-// `look` gives an item's state as text, or null when it can't be read. `limitFor` says how many items a holder may watch.
-export function createWatch({ db, look, push, limitFor, now = Date.now, wait = () => false, log = console }) {
+// `look` gives an item's state as text, or null when it can't be read. `most` is how many items one list may hold.
+export function createWatch({ db, look, push, most, now = Date.now, wait = () => false, log = console }) {
   let running = null;
   let nextAt = now() + TICK_MS;
   let stopping = false;
@@ -38,7 +38,7 @@ export function createWatch({ db, look, push, limitFor, now = Date.now, wait = (
   async function sweep() {
     db.trimAlerts(now() - KEEP_MS);
     const alerts = [];
-    for (const a of db.alerts()) alerts.push({ ...a, items: a.items.slice(0, await limitFor(a.holder)), all: a.items });
+    for (const a of db.alerts()) alerts.push({ ...a, items: a.items.slice(0, most), all: a.items });
     const name = (i) => `${i.kind} ${i.address}`;
     const unique = [...new Map(alerts.flatMap((a) => a.items).map((i) => [name(i), i])).values()];
     const states = new Map();

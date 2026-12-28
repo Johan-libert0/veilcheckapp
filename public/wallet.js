@@ -1,7 +1,6 @@
 // The "Connect wallet" button. It only asks the wallet for its public address:
 // connecting never asks for a signature or a transaction, because either could reveal the public key.
 // Cancelling an approval and sending (approvals.js and send.js) do ask for a transaction, one at a time, when their button is pressed.
-// Holder sign-in is separate (holder.js). It asks for a signed message, but only if the key has already been seen.
 const $ = (id) => document.getElementById(id);
 const button = $('connect');
 const box = $('wallet-box');

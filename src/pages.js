@@ -3,7 +3,6 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { marked } from 'marked';
 import { config, ROOT } from './config.js';
-import { stage } from './stage.js';
 
 const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -26,7 +25,7 @@ const NAV = [
   ['/#security', 'Security'],
   ['/docs', 'Docs'],
 ];
-const APP = new Set([...TABS.map(([href]) => href), '/move', '/badge', '/rewards']); // these use the connected wallet, or are tools
+const APP = new Set([...TABS.map(([href]) => href), '/move', '/badge']); // these use the connected wallet, or are tools
 export const isApp = (pathname) => APP.has(pathname);
 const links = (pages, pathname) => pages.map(([href, label]) => `<a href="${href}"${href === pathname ? ' aria-current="page"' : ''}>${label}</a>`).join('');
 
@@ -36,7 +35,7 @@ const words = (pages, pathname) => pages.map(([href, label]) => `<a class="word"
 const FOOTER = {
   Product: [['/app', 'Wallet check'], ['/bitcoin', 'Bitcoin check'], ['/bulk', 'Bulk check'], ['/token', 'Token check'], ['/approvals', 'Approvals'], ['/send', 'Safer send'], ['/watch', 'Key alerts'], ['/move', 'Move to safety'], ['/verify', 'Verify']],
   Learn: [['/how', 'How it works'], ['/docs', 'Docs'], ['/#faq', 'FAQ'], ['/api', 'API'], ['/terminal', 'Terminal'], ['/roadmap', 'Roadmap'], ['/changelog', 'Changelog'], ['/stats', 'Stats'], ['/security', 'Security'], ['/terms', 'Terms']],
-  More: [['/scores', 'Project scores'], ['/changes', 'What changed'], ['/chain-exposure', 'Chain exposure'], ['/exposure', 'Exchanges'], ['/badge', 'Badge'], ['/rewards', 'Perks'], ['/proof', 'Token proof']],
+  More: [['/scores', 'Project scores'], ['/changes', 'What changed'], ['/chain-exposure', 'Chain exposure'], ['/exposure', 'Exchanges'], ['/badge', 'Badge']],
 };
 // Every page that has no link of its own in the top bar, taken from the footer's lists so that none can be forgotten.
 const MORE = Object.entries(FOOTER).map(([title, pages]) => [title, pages.filter(([href]) => !NAV.some(([shown]) => shown === href))]);
@@ -47,16 +46,11 @@ export const footerNav = (pathname) => `<div class="foot">
         <div class="foot-about"><a class="foot-name" id="foot-name" href="/">VeilCheck</a>
           <p>Find out how exposed your Robinhood Chain wallet may be to future quantum computers.</p>
           <a class="button go" href="/app">Launch App</a>
-          <div class="foot-social"><a class="button foot-x" href="https://x.com/VeilCheckApp" target="_blank" rel="noopener noreferrer" aria-label="VeilCheck on X"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-            <a class="button foot-x" href="https://github.com/Johan-libert0/veilcheckapp" target="_blank" rel="noopener noreferrer" aria-label="VeilCheck’s code on GitHub"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div></div>
+          <div class="foot-social"><a class="button foot-x" href="https://github.com/Johan-libert0/veilcheckapp" target="_blank" rel="noopener noreferrer" aria-label="VeilCheck’s code on GitHub"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div></div>
         ${Object.entries(FOOTER).map(([title, pages]) => `<nav aria-label="${title}"><h2>${title}</h2><ul>${pages.map((page) => `<li>${links([page], pathname)}</li>`).join('')}</ul></nav>`).join('')}
       </div>`;
 
-export function topBar(pathname, token) {
-  // The token's contract address, just under the top bar. Only once the token is live.
-  const ca = token
-    ? `<button type="button" class="ca" data-copy="${escape(token.address)}" title="${escape(token.address)}" aria-label="Copy the official ${escape(token.symbol)} contract address"><b>CA</b> <span class="addr">${escape(token.address.slice(0, 6))}…${escape(token.address.slice(-4))}</span> <span class="say" role="status">Copy</span></button>`
-    : '';
+export function topBar(pathname) {
   const brand = '<a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span id="name">VeilCheck</span></a>';
   if (!isApp(pathname)) {
     return `<header class="top">
@@ -64,8 +58,7 @@ export function topBar(pathname, token) {
     <div class="joined"><nav class="pages" id="nav" aria-label="Main">${words(NAV, pathname)}${more(pathname)}</nav>
     <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span></button>
     <a class="button go" href="/app">Launch App</a></div>
-  </header>
-  ${ca && `<div class="ca-strip">${ca}</div>`}`;
+  </header>`;
   }
   return `<header class="top">
     ${brand}
@@ -74,8 +67,7 @@ export function topBar(pathname, token) {
       <span id="connect-button"><button type="button" class="go" id="connect" aria-expanded="false" aria-controls="wallet-box"><span id="connect-label">Connect<span class="wide"> wallet</span></span></button></span>
       <div class="wallet-box" id="wallet-box" role="status" hidden></div>
     </div></div>
-  </header>
-  ${ca && `<div class="ca-strip">${ca}</div>`}`;
+  </header>`;
 }
 
 // The roadmap's entries: a "### Name" line, then one "Label: text" line for each point.
@@ -124,10 +116,10 @@ export function parse(source) {
   return { meta, intro, sections };
 }
 
-const load = async (name, token) => parse(stage(await readFile(join(ROOT, 'content', `${name}.md`), 'utf8'), token));
+const load = async (name) => parse(await readFile(join(ROOT, 'content', `${name}.md`), 'utf8'));
 
-export async function renderPage(name, token) {
-  const { meta, intro, sections } = await load(name, token);
+export async function renderPage(name) {
+  const { meta, intro, sections } = await load(name);
   const body = sections
     .map((s) => `<section id="${s.id}"><h2>${escape(s.title)}</h2><div class="prose">${s.html}</div>${renderEntries(s.entries, s.id === 'upcoming-features')}</section>`)
     .join('\n');

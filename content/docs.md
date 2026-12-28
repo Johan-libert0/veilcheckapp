@@ -12,7 +12,7 @@ This page explains how VeilCheck works, along with what it can and can't tell yo
 2. Open the [wallet check](/app), paste it in and press **Check wallet**.
 3. You'll see your result, your score and what you can do next.
 
-To have your address filled in for you, press **Connect wallet** at the top of the app. This is optional, and your public address is all it shares. You're never asked to sign a message or send a transaction when you connect. <!-- before launch -->No check needs a signature. [Cancelling an approval](#approvals) and [sending](#safer-send) are transactions, and you approve each one in your own wallet. The [holder perks](#holder-access) we're planning would.<!-- end --><!-- after launch -->A signature is only needed for [holder perks](#holder-access).<!-- end -->
+To have your address filled in for you, press **Connect wallet** at the top of the app. This is optional, and your public address is all it shares. You're never asked to sign a message or send a transaction when you connect. No check needs a signature. [Cancelling an approval](#approvals) and [sending](#safer-send) are transactions, and you approve each one in your own wallet.
 
 We will never ask for your seed phrase or private key. Any site or message that does so in VeilCheck's name is a scam.
 
@@ -69,7 +69,7 @@ The score uses the same points as a wallet. Only the bitcoin at the address you 
 
 ## Key alerts
 
-[Key alerts](/watch) tell you when a watched key is seen for the first time, or when who controls a token changes. Anyone can watch one address.<!-- before launch --> Watching up to 25 is a planned holder perk.<!-- end --><!-- after launch --> Holders can watch {{watchHolder}} after [signing in](/rewards).<!-- end -->
+[Key alerts](/watch) tell you when a watched key is seen for the first time, or when who controls a token changes. Anyone can watch one address.
 
 Your list stays in your browser, and is checked each time you open the page. If you turn on alerts, our server also looks about every half hour and sends your browser a notification. Alerts can be late or lost, so open the page now and then as well.
 
@@ -179,14 +179,9 @@ With a wallet connected, you can then send ETH or a token we know by its address
 
 The [bulk check](/bulk) takes up to 20 addresses, one on each line. You'll see each result as soon as that wallet is done, and can then save a single signed report covering all of them.
 
-<!-- before launch -->
-Anyone can run one bulk check a day, with a new day starting at midnight UTC. If some wallets couldn't be finished, that check isn't counted. Running more of them each day is a [planned holder perk](/roadmap#upcoming-features). Checking one wallet at a time will remain free.
+Anyone can run one bulk check a day, with a new day starting at midnight UTC. If some wallets couldn't be finished, that check isn't counted. Checking one wallet at a time is free too.
 
 We apply the limit to each internet connection, which means people using the same one share a single daily check.
-<!-- end -->
-<!-- after launch -->
-Only VeilCheck holders can run bulk checks, after [signing in](/rewards). Every wallet gets {{bulkPerDay}} a day, with a new day starting at midnight UTC. If some wallets couldn't be finished, that check isn't counted. Anyone can check one wallet at a time for free.
-<!-- end -->
 
 ## Robinhood Chain Exposure
 
@@ -215,32 +210,6 @@ The [index](/exposure) totals the money held in large exchange wallets whose pub
 
 ETH and Bitcoin prices also move the total, so a higher figure doesn't always mean that more keys were revealed. Any wallet in use will normally have a seen key, which is why the index isn't a ranking of the safest exchanges.
 
-## Holder access
-
-<!-- before launch -->
-Holder perks are a plan for now and aren't live. Below is how we've designed them to work, though we may still change the details. The token is planned for Robinhood Chain, and you'd have to hold 0.015 ETH worth of it or more.
-<!-- end -->
-<!-- after launch -->
-You can use holder perks now. They require {{minimum}} worth of {{symbol}} or more. The contract's official address is `{{address}}`.
-<!-- end -->
-
-**How we work out the minimum:** every few minutes we take the token's price from GeckoTerminal, or from DEX Screener when GeckoTerminal doesn't answer, and set it against the price of ETH. As that price moves, so does the number of tokens you need. Keeping a little extra helps, because a lower price may mean you need more tokens to keep your perks. When neither service has a price, holder perks are on hold until one of them does.
-
-Signing in takes two steps: connect your wallet on the [Holders Rewards page](/rewards), then sign a free message. The message is plain text. It costs no fee, moves no money and gives nobody permission to spend your tokens. You stay signed in for up to a day. Reject any request in our name that wants a new token approval, or a transaction you didn't start yourself.
-
-| Your wallet | What happens |
-|---|---|
-| **Key already seen** | You're asked to sign the free message. Since your key is public already, this exposes nothing new. |
-| **Key still unseen** | You won't be asked, since a signature could expose your key. If you'd like to use holder perks, keep your tokens in a wallet that has sent a transaction before. |
-| **Smart contract wallet** | These can't be used for holder sign-in yet. |
-
-Anyone can look up token balances, so VeilCheck reads yours whenever you use a perk.
-
-- **Bulk wallet checks:** one signed report covering up to 20 wallets. Holders can run 15 bulk checks a day.
-- **Key alerts:** holders can watch 25 wallets and tokens, where everyone else can watch one.
-- **API limits:** holders can make a key for 120 wallet checks a minute. The [API page](/api#limits) has the details.
-- **Holder voting:** until a vote closes, you're free to change your choice. We then read every balance again at a single moment, and leave out votes from wallets that no longer hold enough at that day's price. This prevents the same tokens from being used through several wallets. You'll see the results once voting has closed. The more tokens a wallet holds at the count, the more its vote counts.
-
 ## Signed reports
 
 To save a small file of any result, press **Signed report**. Inside are two kinds of proof.
@@ -262,15 +231,13 @@ By dropping the file on the [verify page](/verify), anyone can confirm that it c
 - **Token checks:** these aren't saved either. Each result stays in our server's memory for a few minutes, and public network providers can see the addresses we look up.
 - **Moving guide:** both addresses you enter are looked up like any other check, and we don't save them or that they belong together.
 - **Bitcoin checks:** these aren't saved. The public explorers we use (blockstream.info, btcscan.org and mempool.space) can see the addresses we look up.
-- **Key alerts:** your list stays in your browser. If you turn alerts on, we store the list, your browser's notification address and, for holders, the wallet you signed in with. Turning alerts off deletes them, and so does 90 days without a visit. The notification itself is empty, so the company that delivers it doesn't learn what you watch.
-- **API keys:** we store when a holder last made a key, together with the wallet's address. We don't store the key.
+- **Key alerts:** your list stays in your browser. If you turn alerts on, we store the list and your browser's notification address. Turning alerts off deletes both, and so does 90 days without a visit. The notification itself is empty, so the company that delivers it doesn't learn what you watch.
 - **Badges and API:** the latest results of tokens stay in memory so that badges load quickly. Addresses sent through the API are treated like any other check.
 - **Counting use:** we count finished checks, signed reports and API requests, and nothing about who made them or which address they were for. We also note which tokens have a badge or widget on other websites. The totals are on the [stats page](/stats).
 - **Backups:** when an outside backup is switched on, a copy of our database is encrypted on our server and kept with a storage company, which can't read it. Something you delete, such as key alerts, leaves the backup when the next copy replaces it, usually within ten minutes.
 - **Daily limit:** so that we can offer one bulk check a day, our server holds your internet address (IP) in memory until a new day starts. It never goes into our database.
 - **Approvals and sending:** these aren't saved. Your wallet's Robinhood Chain history stays in our server's memory for up to 30 minutes, and public network providers can see the addresses we look up. We don't record what you cancel or send, but like every transaction, it's public on the network.
 - **Connecting a wallet:** your browser keeps a note of the wallet you chose until you disconnect. Its address is sent to our server when you check it, and when you open the send page, so we can show what it holds.
-- **Holder perks:** we keep your sign-in in our server's memory for up to a day, and your browser holds a cookie. When you vote, your choice and your wallet's address are stored. How each person voted is never published.
 
 ## Limits
 

@@ -8,10 +8,9 @@ You'll find the latest change first. To see what we're working towards, read the
 
 ## 28 December 2026
 
-### The VeilCheck token
-Link: [See the token proof](/proof)
-What changed: VEILCK is live on Robinhood Chain. Its official contract address is at the top of every page, and holder perks are on.
-What to know: Bulk checks are now for holders. Single checks stay free for everyone.
+### Bulk checks for everyone
+Link: [Check many wallets](/bulk)
+What changed: Anyone can run one bulk check a day for free, with up to 20 wallets in it.
 
 ### VeilCheck in your terminal
 Link: [Read the guide](/terminal)
@@ -29,16 +28,12 @@ What to know: Cancelling costs a small network fee. Permissions given with a sig
 Link: [Check an address](/send)
 What changed: Check an address for mistakes, contracts and lookalikes before you send to it, then send from your own wallet.
 
-### New X account
-Link: [See the account](https://x.com/VeilCheckApp)
-What changed: We're now @VeilCheckApp on X.
-
 ## 26 December 2026
 
 ### New logo and colours
 Link: [See the home page](/)
 What changed: VeilCheck has a new logo, a turning metal ribbon, and the site has moved from green to champagne and silver. Badges, widgets and shared pictures match.
-What to know: Our web address and our X account are the same as before.
+What to know: Our web address is the same as before.
 
 ### What changed
 Link: [See the changes](/changes)
@@ -90,18 +85,10 @@ What to know: Our server stores your list only while alerts are on.
 Link: [Check a Bitcoin address](/bitcoin)
 What changed: You can find out whether a Bitcoin address has already revealed its public key. It's in [the API](/api) too.
 
-### Token proof
-Link: [See the details](/proof)
-What changed: A page shows what we've published about the planned VeilCheck token beside what the network shows. Most of it isn't settled yet, and it says so.
-
-### Holder perks, planned
-Link: [See the planned perks](/rewards)
-What changed: The plan covers watching 25 addresses, higher API limits, more bulk checks and a say in votes. The first vote is written: which network should VeilCheck add next? None of it is live, because there's no token yet.
-
 ### Stats
 Link: [See the numbers](/stats)
 What changed: A page shows how much VeilCheck is used.
 
 ### Terms and security contact
 Link: [Read the terms](/terms)
-What changed: The site has [terms of use](/terms), with the risks of any token spelled out, and a [security page](/security) that explains how to report a problem or a fake token privately.
+What changed: The site has [terms of use](/terms) and a [security page](/security) that explains how to report a problem.

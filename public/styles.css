@@ -209,13 +209,7 @@ input::placeholder{color:var(--hint);opacity:1}
   .brand{gap:.4rem;padding-right:.75rem;font-size:15px;letter-spacing:.06em}
   .site .top .button.go{padding:0 .75rem}
 }
-/* The token's contract address, just under the bar */
-.ca-strip{position:absolute;z-index:4;top:5.4rem;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
-.ca{pointer-events:auto;min-height:2.1rem;padding:0 .95rem;gap:.55rem;font-size:.875rem;background:var(--surface)}
-.ca b{color:var(--text)}
-.ca .say{min-width:3.2rem;color:var(--soft)}
-@media(max-width:52rem){.app .ca-strip{top:7.7rem}}
-@media(max-width:34rem){.app .ca-strip{top:9.65rem}}
+
 
 /* Information pages: the heading stays where it is while a rounded panel slides up over it */
 .head{position:relative;padding-block:clamp(9rem,17cqi,13rem) clamp(3rem,7cqi,5.5rem)}
@@ -247,12 +241,11 @@ input::placeholder{color:var(--hint);opacity:1}
 
 /* App pages: the check sits in one large, calm panel */
 .app{--bar:6.25rem}
-.app:has(.ca-strip){--bar:8.75rem}
-@media(max-width:52rem){.app{--bar:8.25rem}.app:has(.ca-strip){--bar:10.5rem}}
-@media(max-width:34rem){.app{--bar:10.2rem}.app:has(.ca-strip){--bar:12.45rem}}
+@media(max-width:52rem){.app{--bar:8.25rem}}
+@media(max-width:34rem){.app{--bar:10.2rem}}
 .app .page{padding-top:var(--bar)}
 .app :is(h1){font-size:clamp(3rem,6.6cqi,5.5rem)}
-.token-start>.wrap,.verify,#rewards{width:calc(100% - 1.5rem);background:var(--surface);border-radius:var(--round);padding:clamp(1.75rem,5.5cqi,4.5rem) clamp(1.25rem,5.5cqi,4.5rem)}
+.token-start>.wrap,.verify{width:calc(100% - 1.5rem);background:var(--surface);border-radius:var(--round);padding:clamp(1.75rem,5.5cqi,4.5rem) clamp(1.25rem,5.5cqi,4.5rem)}
 .token-start h1{max-width:52rem}
 .lead{max-width:44rem;margin-top:1.25rem;color:var(--soft)}
 .part .lead{max-width:none}
@@ -270,9 +263,9 @@ ol.rows{counter-reset:step}
 ol.rows>li::before{counter-increment:step;content:counter(step);font:500 1.6rem/1 var(--big);color:var(--text)}
 
 /* Lines divide tables and lists. A brighter one opens a group */
-.points,.evidence,.questions,.entries>li,.votes>li{border-top:1px solid var(--rule)}
+.points,.evidence,.questions,.entries>li{border-top:1px solid var(--rule)}
 /* A result, a notice or a place to act */
-:is(.announce,.access,.token-box){border:1px solid transparent;border-radius:var(--radius);background:#ffffff08}
+.token-box{border:1px solid transparent;border-radius:var(--radius);background:#ffffff08}
 
 /* The wallet check */
 .lookup{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin-top:1rem}
@@ -359,48 +352,6 @@ textarea::placeholder{color:var(--hint);opacity:1}
 .bulk-results :is(th,td):last-child{text-align:right;font-variant-numeric:tabular-nums}
 #bulk-download{margin-top:1.25rem}
 .bulk-note{max-width:40rem;margin-top:1rem}
-
-/* Holders rewards */
-.announce{margin-top:1.25rem;padding:clamp(1rem,2.4cqi,1.35rem);font-size:var(--t-small);--corner:var(--metal)}
-.announce strong{display:block;font-size:var(--t-sub);font-weight:400;line-height:1.25;color:var(--text)}
-.announce p+p{margin-top:.4rem;color:var(--soft)}
-.rows-title{margin-top:clamp(2.75rem,5cqi,4rem);font-size:var(--t-box)}
-.rows-note{max-width:40rem;margin-top:1rem}
-
-#rewards .two{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
-.rows-intro{max-width:40rem;margin-top:.5rem;color:var(--soft)}
-.announce .contract{margin-top:.7rem}
-.perks h4{margin-top:.5rem;font:500 var(--t-note)/1.5 var(--sans);color:var(--dim)}
-.perks ol{padding-left:1.15rem;display:grid;gap:.2rem;margin-bottom:.6rem;font-size:var(--t-small);color:var(--soft)}
-.perks b{font-weight:500;color:var(--text)}
-.perks>li>:is(button,.button,ol+.note){margin-top:auto}
-.perks a.button{padding:0 1rem;font-size:var(--t-label);color:#fff}
-.perks .note a{font-size:inherit;padding:0}
-.perks .note:empty{display:none}
-.access{margin-top:1rem;padding:clamp(1rem,2.4cqi,1.35rem);font-size:var(--t-small)}
-.access.on{--corner:var(--metal)}
-.access h2{font-size:var(--t-sub);font-weight:400}
-.access>p{margin-top:.4rem;color:var(--soft);overflow-wrap:anywhere}
-.access>.note{margin-top:1rem;color:var(--dim)}
-.access>.msg{color:var(--alarm)}
-.votes{list-style:none;padding:0;margin-top:1rem;display:grid;gap:1rem;max-width:46rem}
-.votes>li{font-size:var(--t-small);padding:.85rem 0 1rem}
-.votes h3{font-size:var(--t-sub);font-weight:400;margin-top:.5rem}
-.votes>li>p:not(.state,.note){margin-top:.4rem;color:var(--soft)}
-.votes .state{width:fit-content;font:500 var(--t-note)/1.5 var(--sans);color:var(--soft);border:1px solid var(--line-strong);border-radius:99px;padding:.1rem .5rem}
-.votes .note{margin-top:.8rem}
-.votes fieldset{border:0;padding:0;margin-block:.7rem 1rem;display:grid}
-.votes .option{display:flex;align-items:center;gap:.7rem;margin:0;padding:.6rem 0;border-bottom:1px solid var(--line-strong);font:400 var(--t-small)/1.5 var(--sans);color:var(--text);cursor:pointer}
-.votes .option:has(:checked){border-color:var(--metal)}
-.votes .option:has(:focus-visible){outline:2px solid var(--metal);outline-offset:2px}
-.votes :disabled .option{cursor:not-allowed;opacity:.65}
-.votes input{flex:none;width:1.1rem;height:1.1rem;margin:0;accent-color:var(--metal)}
-:is(.access,.perks,.votes) button[disabled]{cursor:not-allowed}
-.tally{list-style:none;padding:0;margin-top:1rem;display:grid;gap:.8rem}
-.tally li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem}
-.tally strong{font-weight:500}
-.track{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.track i{display:block;height:100%;background:var(--metal);border-radius:0 4px 4px 0}
 
 /* The score table and the questions */
 .points{max-width:40rem;margin-top:1.25rem;border-collapse:separate;border-spacing:0}
@@ -649,11 +600,7 @@ footer .wrap>p{order:1;max-width:none;padding-top:1.25rem;border-top:1px solid v
 .watch-list [data-tone=good]{color:var(--text)}
 #empty{margin-top:.5rem;color:var(--soft)}
 #alerts-msg{margin-top:.7rem}
-.score-list.proof :is(th,td):last-child{text-align:left;white-space:normal}
-.score-list.proof :is(th,td){width:33%;vertical-align:top;overflow-wrap:anywhere}
 .score-list.stats{max-width:40rem}
-.api-key{display:block;margin-top:.7rem;padding:.6rem .75rem;border:1px solid var(--line-strong);border-radius:8px;font:400 .9rem/1.5 var(--code);overflow-wrap:anywhere;user-select:all}
-#rewards .perks{grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
 
 /* The loader: nine dots that run round while a check is open, then settle into a tick or a cross. site.js */
 #loader{align-items:center;gap:.6rem;font-weight:500;font-size:var(--t-small)}
@@ -672,15 +619,9 @@ footer .wrap>p{order:1;max-width:none;padding-top:1.25rem;border-top:1px solid v
 
 /* Pages in the app that open with a heading and a line of text */
 .app .head{padding:0 0 1.75rem}
-#rewards .rows{margin-top:1.1rem}
-#rewards .rows-intro{margin-top:.8rem}
-.announce strong{font:500 var(--t-box)/1.15 var(--big);letter-spacing:-.025em}
-.access h2{font-size:var(--t-box);font-weight:700;line-height:1.15}
 .panel>.wrap{padding-top:clamp(1.75rem,3.5cqi,2.75rem)}
 .list-title:first-child{margin-top:0}
 .app .page-end{padding-top:0}
-.announce+#summary{margin-top:1.5rem}
-.wrap>.announce:first-child{margin-top:0}
 .part>.wrap>button{justify-self:start}
 
 /* Three to five boxes: bounce.js fans them out as square cards. Six or more: carousel.js stands them in a turning ring */
@@ -707,16 +648,16 @@ footer .wrap>p{order:1;max-width:none;padding-top:1.25rem;border-top:1px solid v
 @media(pointer:coarse){input,textarea{font-size:16px!important}} /* iPhones zoom the page in when a box with smaller text is tapped */
 /* Boxes that stand alone or in twos have no fill, and show only their top edge, only their bottom edge, or both.
    The line follows the curves, then fades, so the rest blends into the page. Groups of three or more never get this */
-:is(.token-start>.wrap,.verify,#rewards,.feature,.announce,.access,.token-box,.drop,ul.rows>li:only-child,ul.rows>li:first-child:nth-last-child(2),ul.rows>li:nth-child(2):last-child){--solid:10px;--gone:44px;position:relative;background:none;
+:is(.token-start>.wrap,.verify,.feature,.token-box,.drop,ul.rows>li:only-child,ul.rows>li:first-child:nth-last-child(2),ul.rows>li:nth-child(2):last-child){--solid:10px;--gone:44px;position:relative;background:none;
   --top:linear-gradient(#000 var(--solid),#0000 var(--gone));
   --bottom:linear-gradient(to top,#000 var(--solid),#0000 var(--gone));
   --both:linear-gradient(#000 min(var(--solid),12%),#0000 min(var(--gone),42%),#0000 max(100% - var(--gone),58%),#000 max(100% - var(--solid),88%))}
-:is(.token-start>.wrap,.verify,#rewards,.feature,.announce,.access,.token-box,.drop,ul.rows>li:only-child,ul.rows>li:first-child:nth-last-child(2),ul.rows>li:nth-child(2):last-child)::after{content:"";position:absolute;inset:0;border:1px solid var(--corner,var(--rule));border-radius:inherit;pointer-events:none;mask:var(--edge)}
-:is(.announce,.access,.token-box,.drop)::after{inset:-1px}
-:is(.token-start>.wrap,.verify,#rewards){--solid:18px;--gone:76px;--edge:var(--both)}
+:is(.token-start>.wrap,.verify,.feature,.token-box,.drop,ul.rows>li:only-child,ul.rows>li:first-child:nth-last-child(2),ul.rows>li:nth-child(2):last-child)::after{content:"";position:absolute;inset:0;border:1px solid var(--corner,var(--rule));border-radius:inherit;pointer-events:none;mask:var(--edge)}
+:is(.token-box,.drop)::after{inset:-1px}
+:is(.token-start>.wrap,.verify){--solid:18px;--gone:76px;--edge:var(--both)}
 .drop{--edge:var(--both)}
-:is(.announce,.token-box,ul.rows>li){--edge:var(--top)}
-:is(.feature,.access,.token-box+.token-box,ul.rows>li:only-child){--edge:var(--bottom)}
+:is(.token-box,ul.rows>li){--edge:var(--top)}
+:is(.feature,.token-box+.token-box,ul.rows>li:only-child){--edge:var(--bottom)}
 #t-networks:has(>:nth-child(3))>.token-box{background:#ffffff08;--corner:var(--line-strong);--edge:none}
 /* A number that counts up: count.js draws the count over the real text, which keeps its place */
 count-up{display:inline-block;position:relative;white-space:nowrap}
@@ -724,7 +665,7 @@ count-up[data-show]{-webkit-text-fill-color:#0000}
 count-up[data-show]::after{content:attr(data-show);content:attr(data-show)/"";position:absolute;inset:0;text-align:inherit;-webkit-text-fill-color:currentcolor}
 /* The noise that fade.js draws mist with */
 .mist{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-.misty :is(.token-start>.wrap,.verify,#rewards,.head,.part>.wrap,.doc-body>section,.end)>*{filter:opacity(0);animation:unveil 0s 3s forwards}
+.misty :is(.token-start>.wrap,.verify,.head,.part>.wrap,.doc-body>section,.end)>*{filter:opacity(0);animation:unveil 0s 3s forwards}
 @keyframes unveil{to{filter:none}}
 
 /* The moment a result arrives: the curtain and the key behind it (reveal.js) */

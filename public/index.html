@@ -172,24 +172,12 @@
         <ul class="rows">
           <li><h3>You’re in control</h3><p>VeilCheck never asks you to approve spending, and it can’t move your money. When you cancel an approval or send, your own wallet shows it to you first, and nothing happens until you agree.</p></li>
           <li><h3>No secrets</h3><p>We will never ask for a seed phrase or a private key. Anyone who does, in our name or not, is a scammer.</p></li>
-          <li><h3>Signing is separate</h3><p><!-- before launch -->Checks never ask for a signature. The holder perks we’re planning would ask for a free message, and only when your key has already been seen.<!-- end --><!-- after launch -->Checks never ask for a signature. Holder perks ask for a free message, and only when your key has already been seen.<!-- end --></p></li>
+          <li><h3>No signature needed</h3><p>Connecting your wallet and checking an address never ask for a signature.</p></li>
           <li><h3>Your address</h3><p>We don’t store it for a check, a bulk check or a signed report. Public network providers receive it so it can be looked up. If you turn on key alerts, we store your list until you turn them off.</p></li>
           <li><h3>One risk only</h3><p>The score covers future quantum exposure. Scams, bad approvals and stolen seed phrases aren’t part of it, and those are much bigger dangers today. <a href="/approvals">Approvals</a> has a page of its own.</p></li>
           <li><h3>What we can miss</h3><p>A key can be revealed on a network we don’t read, or by a signed message that leaves no transaction. “Unseen” only means we didn’t see it where we looked.</p></li>
         </ul>
         <div class="actions"><a class="button" href="/security">Report a problem</a><a class="button" href="/docs">Read the docs</a><a class="button" href="/terms">Terms</a></div>
-      </div>
-    </section>
-
-    <section class="part" id="token">
-      <div class="wrap">
-        <h2>The VeilCheck token</h2>
-        <p class="lead"><!-- before launch -->There’s no VeilCheck token yet, so any token using our name today isn’t ours. One is planned for Robinhood Chain, and we haven’t set a date.<!-- end --><!-- after launch -->Check any contract address against the one on our <a href="/rewards">rewards page</a>, every time.<!-- end --> Scores aren’t for sale, with a token or anything else.</p>
-        <ul class="rows">
-          <li><h3>Token proof</h3><p>What we’ve published about the token, beside what the network shows. Anything we haven’t settled says so.</p><a href="/proof">See the details</a></li>
-          <li><h3>Holder perks</h3><p><!-- before launch -->The benefits we’re planning: more key alerts, higher API limits, extra bulk checks and a say in votes.<!-- end --><!-- after launch -->More key alerts, higher API limits, extra bulk checks and a say in votes.<!-- end --></p><a href="/rewards">See the perks</a></li>
-          <li><h3>Roadmap</h3><p>What’s already live, and what we’d like to build next.</p><a href="/roadmap">Read the roadmap</a></li>
-        </ul>
       </div>
     </section>
 
@@ -203,7 +191,7 @@
         <details><summary>Does Robinhood run VeilCheck?</summary><p>No. VeilCheck is independent, and made for people who use Robinhood Chain. It isn’t run or endorsed by Robinhood.</p></details>
         <details><summary>What might you miss?</summary><p>We look at six networks, and count ETH along with a few large tokens: USDC, USDT, USDG, USDe, DAI, WETH, WBTC and cbBTC, depending on the network. Your key can also be revealed when you sign a message in an app, and that leaves no transaction behind. So “unseen” only means we didn’t see it where we looked.</p></details>
         <details><summary>Is my address stored?</summary><p>We don’t store it for a check, a bulk check or a signed report. The result stays in our server’s memory for a minute or two, and public network providers receive the address so it can be looked up.</p></details>
-        <details><summary>Do I need to sign something?</summary><p><!-- before launch -->Not to check anything. Cancelling an approval or sending is a transaction, and you approve each one in your own wallet. The holder perks we’re planning would also ask you for a free message proving the wallet belongs to you.<!-- end --><!-- after launch -->Not to check anything. Cancelling an approval or sending is a transaction, and you approve each one in your own wallet. For holder perks, you sign a free message proving the wallet belongs to you.<!-- end --> Signing that message moves no money and approves no spending. We only ask when your key has already been seen, since a signature could expose one that hasn’t. <a href="/docs#holder-access">How holder access works</a></p></details>
+        <details><summary>Do I need to sign something?</summary><p>Not to check anything. Cancelling an approval or sending is a transaction, and you approve each one in your own wallet.</p></details>
         <details><summary>What does a signed report do?</summary><p>It’s a small file with your result inside, signed using ML-DSA-65 and SLH-DSA, two signature standards built to resist quantum computers. We also send its fingerprint to be recorded on Bitcoin, as evidence of when it existed. Anyone is able to <a href="/verify">check the file</a> and confirm that it came from VeilCheck and hasn’t been edited. It isn’t proof of who owns the wallet.</p></details>
         </div>
       </div>

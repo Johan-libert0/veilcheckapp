@@ -1,21 +1,5 @@
-// On every page: the token's copy button, and the small loader shown during a check.
+// On every page: the small loader shown during a check.
 const $ = (id) => document.getElementById(id);
-
-/* ---- The token's contract address copies itself when pressed ---- */
-for (const ca of document.querySelectorAll('[data-copy]')) {
-  const say = ca.querySelector('.say');
-  let timer;
-  ca.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(ca.dataset.copy);
-      say.textContent = 'Copied';
-    } catch {
-      location.href = '/rewards'; // copying is blocked, so show the full address instead
-    }
-    clearTimeout(timer);
-    timer = setTimeout(() => (say.textContent = 'Copy'), 2000);
-  });
-}
 
 /* ---- The loader: always the real state of the request, with the real time it took ---- */
 const loader = $('loader');

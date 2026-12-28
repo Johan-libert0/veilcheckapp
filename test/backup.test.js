@@ -142,7 +142,7 @@ test('search files, wrong links and frames', async (t) => {
   const site = `http://localhost:${port}`;
   // Every network is pointed at a closed port, so nothing outside is asked.
   const nowhere = Object.fromEntries(['ROBINHOOD', 'ETHEREUM', 'BASE', 'ARBITRUM', 'UNICHAIN', 'LINEA'].map((n) => [`RPC_${n}`, 'http://127.0.0.1:9']));
-  const blank = Object.fromEntries(['VEILCHECK_BOT_TOKEN', 'VEILCHECK_CHANNEL', 'VEILCHECK_X_API_KEY', 'VEILCHECK_BACKUP_URL', 'VEILCHECK_BACKUP_TOKEN', 'ANTHROPIC_API_KEY', 'HOLDER_TOKEN'].map((n) => [n, '']));
+  const blank = Object.fromEntries(['VEILCHECK_BOT_TOKEN', 'VEILCHECK_CHANNEL', 'VEILCHECK_BACKUP_URL', 'VEILCHECK_BACKUP_TOKEN', 'ANTHROPIC_API_KEY'].map((n) => [n, '']));
   const child = spawn(process.execPath, ['server.js'], { env: { ...process.env, ...nowhere, ...blank, PORT: port, HOST: '127.0.0.1', DATA_DIR: dir, SITE_URL: site, FIND_TOKENS: 'false' }, stdio: ['ignore', 'pipe', 'inherit'] });
   t.after(async () => {
     const ended = new Promise((done) => child.once('exit', done));

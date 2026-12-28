@@ -13,15 +13,13 @@ export function openDb(dir) {
     CREATE TABLE IF NOT EXISTS exposure (day TEXT PRIMARY KEY, summary TEXT NOT NULL, wallets TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS chain_exposure (day TEXT PRIMARY KEY, summary TEXT NOT NULL, wallets TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS kept (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS votes (id TEXT PRIMARY KEY, definition TEXT NOT NULL, result TEXT);
-    CREATE TABLE IF NOT EXISTS ballots (vote_id TEXT NOT NULL REFERENCES votes(id), address TEXT NOT NULL, option INTEGER NOT NULL, PRIMARY KEY (vote_id, address));
     CREATE TABLE IF NOT EXISTS tallies (day TEXT NOT NULL, name TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, name));
     CREATE TABLE IF NOT EXISTS badge_use (token TEXT PRIMARY KEY, day TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS score_days (address TEXT NOT NULL, day TEXT NOT NULL, score INTEGER, status TEXT NOT NULL, PRIMARY KEY (address, day));
     CREATE TABLE IF NOT EXISTS changes (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, address TEXT NOT NULL, about TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS changes_address ON changes (address);
     CREATE TABLE IF NOT EXISTS posts (change_id INTEGER NOT NULL, target TEXT NOT NULL, PRIMARY KEY (change_id, target));
-    CREATE TABLE IF NOT EXISTS alerts (endpoint TEXT PRIMARY KEY, items TEXT NOT NULL, holder TEXT, at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS alerts (endpoint TEXT PRIMARY KEY, items TEXT NOT NULL, at INTEGER NOT NULL);
   `);
   const q = (sql) => db.prepare(sql);
   const s = {
@@ -31,23 +29,16 @@ export function openDb(dir) {
     putCache: q('INSERT OR REPLACE INTO ai_cache VALUES (?, ?, ?)'),
     keep: q('INSERT OR REPLACE INTO kept VALUES (?, ?)'),
     kept: q('SELECT value FROM kept WHERE key = ?'),
-    openVote: q('INSERT OR IGNORE INTO votes VALUES (?, ?, NULL)'),
-    closeVote: q('UPDATE votes SET result = ? WHERE id = ? AND result IS NULL'),
-    vote: q('SELECT id, definition, result FROM votes WHERE id = ?'),
-    votes: q('SELECT id, definition, result FROM votes ORDER BY rowid DESC'),
-    cast: q('INSERT INTO ballots VALUES (?, ?, ?) ON CONFLICT(vote_id, address) DO UPDATE SET option = excluded.option'),
-    ballot: q('SELECT option FROM ballots WHERE vote_id = ? AND address = ?'),
-    ballots: q('SELECT address, option FROM ballots WHERE vote_id = ?'),
     tally: q('INSERT INTO tallies VALUES (?, ?, 1) ON CONFLICT(day, name) DO UPDATE SET n = n + 1'),
     totals: q('SELECT name, SUM(n) AS n, MIN(day) AS since FROM tallies GROUP BY name'),
     useBadge: q('INSERT INTO badge_use VALUES (?, ?) ON CONFLICT(token) DO UPDATE SET day = excluded.day'),
     badges: q('SELECT COUNT(*) AS n FROM badge_use WHERE day >= ?'),
-    putAlert: q('INSERT OR REPLACE INTO alerts VALUES (?, ?, ?, ?)'),
-    getAlert: q('SELECT holder FROM alerts WHERE endpoint = ?'),
+    putAlert: q('INSERT OR REPLACE INTO alerts (endpoint, items, at) VALUES (?, ?, ?)'),
+    getAlert: q('SELECT 1 FROM alerts WHERE endpoint = ?'),
     updateAlert: q('UPDATE alerts SET items = ? WHERE endpoint = ? AND at = ?'),
     dropAlert: q('DELETE FROM alerts WHERE endpoint = ?'),
     trimAlerts: q('DELETE FROM alerts WHERE at < ?'),
-    alerts: q('SELECT endpoint, items, holder, at FROM alerts'),
+    alerts: q('SELECT endpoint, items, at FROM alerts'),
     alertCount: q('SELECT COUNT(*) AS n FROM alerts'),
     putScore: q('INSERT OR REPLACE INTO score_days VALUES (?, ?, ?, ?)'),
     scoreDays: q('SELECT day, score, status FROM (SELECT * FROM score_days WHERE address = ? ORDER BY day DESC LIMIT 365) ORDER BY day'),
@@ -74,7 +65,6 @@ export function openDb(dir) {
 
   const today = () => new Date().toISOString().slice(0, 10);
   const change = ({ id, at, address, about }) => ({ id, at, address, ...JSON.parse(about) });
-  const vote = (r) => r && { id: r.id, definition: JSON.parse(r.definition), result: r.result && JSON.parse(r.result) };
 
   return {
     spentOn: (day) => s.spend.get(day)?.usd ?? 0,
@@ -102,8 +92,7 @@ export function openDb(dir) {
     useBadge: (token) => s.useBadge.run(token, today()),
     badgesSince: (day) => s.badges.get(day).n,
     // Key alerts: a browser's push address, and what it watches.
-    putAlert: (endpoint, items, holder, at) => s.putAlert.run(endpoint, JSON.stringify(items), holder, at),
-    alertHolder: (endpoint) => s.getAlert.get(endpoint)?.holder ?? null,
+    putAlert: (endpoint, items, at) => s.putAlert.run(endpoint, JSON.stringify(items), at),
     hasAlert: (endpoint) => Boolean(s.getAlert.get(endpoint)),
     updateAlert: (endpoint, items, at) => s.updateAlert.run(JSON.stringify(items), endpoint, at),
     dropAlert: (endpoint) => s.dropAlert.run(endpoint),
@@ -118,13 +107,6 @@ export function openDb(dir) {
     changesOf: (address, limit = 20) => s.changesOf.all(address, limit).map(change),
     unposted: (target, since, limit) => s.unposted.all(since, target, limit).map(change), // oldest first
     posted: (id, target) => s.posted.run(id, target),
-    openVote: (id, definition) => s.openVote.run(id, JSON.stringify(definition)),
-    closeVote: (id, result) => s.closeVote.run(JSON.stringify(result), id),
-    vote: (id) => vote(s.vote.get(id)),
-    votes: () => s.votes.all().map(vote),
-    cast: (id, address, option) => s.cast.run(id, address, option),
-    ballot: (id, address) => s.ballot.get(id, address)?.option,
-    ballots: (id) => s.ballots.all(id),
     // For the outside copy (backup.js): how much has changed since the start, and a tidy copy without what can be made again.
     changesMade: () => s.changesMade.get().n,
     copyTo(path) {

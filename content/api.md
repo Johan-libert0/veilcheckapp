@@ -1,7 +1,7 @@
 ---
 title: API
 description: Use VeilCheck's wallet checks, Bitcoin checks, token checks and project scores in your own app.
-updated: 26 December 2026
+updated: 28 December 2026
 ---
 
 Your app can ask VeilCheck the same questions as this site, for free. There's no account, and you don't need a key. Every answer is JSON, and any website is allowed to read it.
@@ -99,21 +99,6 @@ The badge is an SVG picture, 300 by 72. The widget is a small page to show in an
 - **No answer:** status 502 or 503 means the networks are down or we're busy. Please don't treat that as "unseen".
 
 The site shares these limits.
-
-<!-- before launch -->
-Higher limits are a [planned holder perk](/rewards). They aren't live yet.
-<!-- end -->
-<!-- after launch -->
-**Higher limits for holders:** make a key on the [Holders Rewards page](/rewards) and send it with each request. It allows {{apiPerMinute}} wallet or Bitcoin checks a minute, and half as many token checks.
-
-```
-Authorization: Bearer vc_…
-```
-
-- **Keep it private.** Use it from your own server, never in a web page. A new key replaces the old one.
-- **It lasts 90 days,** for as long as the wallet holds {{minimum}} worth of {{symbol}} or more.
-- **Status 401** means the key is wrong, replaced or too old. **Status 403** means the wallet no longer holds enough.
-<!-- end -->
 
 ## Please be fair to your users
 

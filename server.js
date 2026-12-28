@@ -8,11 +8,9 @@ import { createActivity } from './src/activity.js';
 import { createApprovals } from './src/approvals.js';
 import { createSendCheck } from './src/send-check.js';
 import { config, ROOT } from './src/config.js';
-import { TOKEN_NETWORK } from './src/token-network.js';
 import { checkMany, MAX_BULK, oncePerDay, parseAddresses } from './src/bulk.js';
 import { packCli } from './src/cli.js';
 import { checkOnRobinhood, checkWallet, isAddress } from './src/checker.js';
-import { createApiKeys } from './src/api-keys.js';
 import { checkBitcoin, readBitcoinAddress } from './src/bitcoin.js';
 import { createBackup } from './src/backup.js';
 import { drawBadge } from './src/badge.js';
@@ -23,20 +21,15 @@ import { createDiscovery } from './src/discover.js';
 import { AiUnavailable, createExplainer } from './src/explain.js';
 import { createExposure, largeWallets } from './src/exposure.js';
 import { readName, resolveName } from './src/names.js';
-import { createPoster, postToX } from './src/post.js';
+import { createPoster } from './src/post.js';
 import { createScores, tokens as projects } from './src/project-scores.js';
-import { buildProof } from './src/proof.js';
 import { createPush, isEndpoint } from './src/push.js';
 import { footerNav, renderPage, isApp, topBar } from './src/pages.js';
-import { createSignin } from './src/signin.js';
 import { createAnchors } from './src/anchor.js';
 import { createSigner } from './src/signer.js';
-import { stage } from './src/stage.js';
 import { createTelegram, stateWords } from './src/telegram.js';
-import { missingSettings, openToken } from './src/token.js';
 import { scoreNetwork } from './src/token-score.js';
 import { checkToken, readKey } from './src/tokencheck.js';
-import { createVotes } from './src/votes.js';
 import { drawWidget } from './src/widget.js';
 import { createWatch, few, MOST_ALERTS, tokenState } from './src/watch.js';
 
@@ -45,7 +38,7 @@ setDefaultAutoSelectFamilyAttemptTimeout(3000);
 
 const PUBLIC = join(ROOT, 'public');
 const cli = await packCli();
-const PAGES = { '/': 'index.html', '/app': 'app.html', '/verify': 'verify.html', '/exposure': 'exposure.html', '/rewards': 'rewards.html', '/token': 'token.html', '/bulk': 'bulk.html', '/how': 'how.html', '/scores': 'scores.html', '/chain-exposure': 'chain-exposure.html', '/move': 'move.html', '/badge': 'badge.html', '/bitcoin': 'bitcoin.html', '/watch': 'watch.html', '/proof': 'proof.html', '/changes': 'changes.html', '/stats': 'stats.html', '/approvals': 'approvals.html', '/send': 'send.html' };
+const PAGES = { '/': 'index.html', '/app': 'app.html', '/verify': 'verify.html', '/exposure': 'exposure.html', '/token': 'token.html', '/bulk': 'bulk.html', '/how': 'how.html', '/scores': 'scores.html', '/chain-exposure': 'chain-exposure.html', '/move': 'move.html', '/badge': 'badge.html', '/bitcoin': 'bitcoin.html', '/watch': 'watch.html', '/changes': 'changes.html', '/stats': 'stats.html', '/approvals': 'approvals.html', '/send': 'send.html' };
 const WRITTEN = { '/docs': 'docs', '/roadmap': 'roadmap', '/changelog': 'changelog', '/api': 'api', '/terminal': 'terminal', '/terms': 'terms', '/security': 'security' }; // pages made from the files in content/
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -80,13 +73,11 @@ const chainExposure = createExposure({ db: db.chain, check: checkOnRobinhood, li
 const counting = () => exposure.running() || chainExposure.running();
 const discovery = createDiscovery({ db, listed: [...projects.tokens, ...projects.apps], wait: counting, onAdded: () => scores.soon() });
 const scores = createScores({ db, found: discovery.read, wait: counting });
-const signin = createSignin({ origin: config.publicUrl || `http://localhost:${config.port}` });
 // Approvals and sending. Both read the wallet's history, so they share it.
 const activity = createActivity();
 const namedHere = () => [...projects.tokens, ...projects.apps, ...discovery.read()];
 const approvals = createApprovals({ activity, names: () => new Map(namedHere().map((t) => [t.address.toLowerCase(), t.symbol])) });
 const sending = createSendCheck({ activity, listed: () => [...projects.tokens, ...discovery.read()] });
-const apiKeys = createApiKeys({ secret: signer.derive('api keys', 32), db });
 
 function openBackup() {
   const { url, token } = config.backup;
@@ -98,8 +89,6 @@ function openBackup() {
   }
   return createBackup({ url, token, key: signer.derive('backup', 32), file: join(config.dataDir, 'veilcheck.db') });
 }
-
-let perks = null; // { token, votes, words } once the VeilCheck token is live
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -125,13 +114,6 @@ const checksPerMinute = limiter(20, 60_000);
 const aiPerDay = limiter(20, 86_400_000);
 const bulkStartsPerHour = limiter(6, 3_600_000);
 const bulkPerDay = oncePerDay();
-const holderBulkPerDay = oncePerDay(undefined, config.holderBulkPerDay);
-const signinsPerMinute = limiter(10, 60_000);
-const votesPerMinute = limiter(20, 60_000);
-const badKeys = new Map();
-setInterval(() => badKeys.clear(), 60_000).unref();
-const wrongKeys = (ip) => badKeys.set(ip, (badKeys.get(ip) ?? 0) + 1);
-const keyTriesLeft = (ip) => (badKeys.get(ip) ?? 0) < 20;
 const MAX_BULK_RUNNING = 3;
 let bulkRunning = 0;
 
@@ -350,81 +332,9 @@ const answered = (work) => work.catch((err) => {
   throw new HttpError(502, 'Robinhood Chain didn’t answer. Give it a moment, then try again.');
 });
 
-/* ---- Holder perks ---- */
-const COOKIE = 'veilcheck_holder';
-const session = (req) => new RegExp(`(?:^|; )${COOKIE}=([0-9a-f]{48})(?:;|$)`).exec(req.headers.cookie ?? '')?.[1];
-const cookie = (value, seconds) => ({
-  'set-cookie': `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${seconds}${config.publicUrl.startsWith('https://') ? '; Secure' : ''}`,
-});
-
-const needPerks = () => {
-  if (!perks) throw new HttpError(404, 'Holder perks haven’t gone live yet.');
-  return perks;
-};
-async function balanceOf(address) {
-  try {
-    return await perks.token.balance(address);
-  } catch {
-    throw new HttpError(503, `Your balance couldn’t be read, because ${TOKEN_NETWORK.name} didn’t answer. Give it a moment, then try again.`);
-  }
-}
-// The fewest tokens that are worth the minimum right now.
-async function leastNow() {
-  try {
-    return await perks.token.least();
-  } catch {
-    throw new HttpError(503, 'The token’s price couldn’t be read just now, which means we can’t work out the value of your balance. Try again in a few minutes.');
-  }
-}
-// The signed-in wallet. Its balance is read every time a perk is used.
-async function holder(req) {
-  const { token } = needPerks();
-  const address = signin.who(session(req));
-  if (!address) throw new HttpError(401, 'Only VeilCheck holders can use this. Start by signing in on the Holders Rewards page.');
-  const [balance, least] = await Promise.all([balanceOf(address), leastNow()]);
-  if (balance < least) throw new HttpError(403, `To use holder perks, this wallet has to hold ${token.minimum} worth of ${token.symbol} or more. At the moment that’s ${token.format(least)} ${token.symbol}.`);
-  return address;
-}
-
-// How many wallets or tokens this wallet may watch. If its balance can't be read, a known holder keeps the higher number.
-const mayWatch = async (address) => {
-  if (!perks || !address) return config.watchFree;
-  try {
-    const [balance, least] = await Promise.all([perks.token.balance(address), perks.token.least()]);
-    return balance >= least ? config.watchHolder : config.watchFree;
-  } catch {
-    return config.watchHolder;
-  }
-};
-
-/* ---- The public API: a set number of requests a minute, and more with a holder's key ---- */
-const keyWallets = limiter(config.holderApiPerMinute, 60_000);
-const keyTokens = limiter(Math.ceil(config.holderApiPerMinute / 2), 60_000);
-const HELD_MS = 10 * 60_000;
-const held = new Map(); // wallet -> when it was last known to hold enough
-setInterval(() => {
-  for (const [k, at] of held) if (Date.now() - at > HELD_MS) held.delete(k);
-}, CACHE_MS).unref();
-
-async function apiLimit(req, open, withKey) {
-  const given = /^Bearer (\S+)$/i.exec(req.headers.authorization ?? '')?.[1];
-  let ok;
-  if (!given) ok = open(visitor(req));
-  else {
-    if (!keyTriesLeft(visitor(req))) throw new HttpError(429, 'Too many wrong keys. Wait a minute, then try again.');
-    const address = perks && apiKeys.who(given);
-    if (!address) {
-      wrongKeys(visitor(req));
-      throw new HttpError(401, 'This API key is wrong, replaced or too old. Make a new one on the Holders Rewards page, or leave it out.');
-    }
-    if (!(Date.now() - held.get(address) < HELD_MS)) {
-      const [balance, least] = await Promise.all([balanceOf(address), leastNow()]);
-      if (balance < least) throw new HttpError(403, 'The wallet behind this API key no longer holds enough. Leave the key out to use the free limit.');
-      held.set(address, Date.now());
-    }
-    ok = withKey(address);
-  }
-  if (!ok) throw new HttpError(429, 'You’re checking too quickly. Give it a minute, then try again.');
+/* ---- The public API: a set number of requests a minute ---- */
+function apiLimit(req, open) {
+  if (!open(visitor(req))) throw new HttpError(429, 'You’re checking too quickly. Give it a minute, then try again.');
   db.count('api');
 }
 
@@ -487,13 +397,13 @@ const telegram = config.telegramToken && createTelegram({
       if (items.length >= config.watchFree) return `A chat can watch ${config.watchFree === 1 ? 'one address' : `${config.watchFree} addresses`}. Send /stop to clear the list first.`;
       if (!items.length && db.alertCount() >= MOST_ALERTS) return 'All of our alert places are taken at the moment.';
       const state = await lookAt({ kind, address }).catch(() => null);
-      db.putAlert(chatId(chat), [...items, { kind, address, state }], null, Date.now());
+      db.putAlert(chatId(chat), [...items, { kind, address, state }], Date.now());
       return `Watching ${short(address)}. Now: ${stateWords({ kind, state })}.\n\nWe look about every half hour. Alerts can be late or lost, and they end after 90 days unless you send /list in between. Our server stores this chat’s number and list until you send /stop.`;
     },
     list(chat) {
       const items = chatItems(chat);
       if (!items.length) return 'This chat isn’t watching anything. Send /watch followed by an address.';
-      db.putAlert(chatId(chat), items, null, Date.now());
+      db.putAlert(chatId(chat), items, Date.now());
       return items.map((i) => `${short(i.address)}: ${stateWords(i)}\n${chatPage(i)}`).join('\n\n');
     },
     stop(chat) {
@@ -509,16 +419,13 @@ const alertAnywhere = {
     return telegram.alert(Number(endpoint.slice(9)), changed);
   },
 };
-const watch = createWatch({ db, look: lookAt, push: alertAnywhere, limitFor: mayWatch, wait: counting });
+const watch = createWatch({ db, look: lookAt, push: alertAnywhere, most: config.watchFree, wait: counting });
 
 /* ---- New changes, posted for followers ---- */
 const poster = createPoster({
   db,
   site: SITE,
-  targets: [
-    ...(Object.values(config.x).every(Boolean) ? [{ name: 'X', send: postToX(config.x) }] : []),
-    ...(telegram && config.telegramChannel ? [{ name: 'Telegram', send: (text) => telegram.send(config.telegramChannel, text) }] : []),
-  ],
+  targets: telegram && config.telegramChannel ? [{ name: 'Telegram', send: (text) => telegram.send(config.telegramChannel, text) }] : [],
 });
 
 /* ---- Pictures for shared links ---- */
@@ -585,7 +492,6 @@ Allow: /api/changes
 Allow: /api/exposure
 Allow: /api/chain-exposure
 Allow: /api/stats
-Allow: /api/proof
 Disallow: /api/
 Disallow: /widget/
 
@@ -612,26 +518,14 @@ function linkedPage(pathname) {
   return null;
 }
 
-function readItems(list, limit) {
+function readItems(list, limit = config.watchFree) {
   if (!Array.isArray(list) || list.length > 100) throw new HttpError(400, 'We couldn’t read that list.');
-  if (list.length > limit) throw new HttpError(403, `You can watch ${limit === 1 ? 'one address' : `${limit} addresses`} at the moment.${limit < config.watchHolder && perks ? ' Holders can watch more after signing in.' : ''}`);
+  if (list.length > limit) throw new HttpError(403, `You can watch ${limit === 1 ? 'one address' : `${limit} addresses`} at the moment.`);
   return list.map((i) => {
     const address = i?.kind === 'bitcoin' ? readBitcoinAddress(i.address)?.address : isAddress(i?.address) ? i.address.toLowerCase() : null;
     if (!address || !['wallet', 'token', 'bitcoin'].includes(i.kind)) throw new HttpError(400, 'One of these isn’t a full address.');
     return { kind: i.kind, address, state: typeof i.state === 'string' && /^[a-z]{1,12}(:[0-9a-f]{16})?$/.test(i.state) ? i.state : null };
   });
-}
-
-/* ---- The token proof page: read again at most every five minutes ---- */
-let proof = { at: 0, live: false, result: null };
-function getProof() {
-  const live = Boolean(perks);
-  if (!proof.result || proof.live !== live || Date.now() - proof.at > TOKEN_CACHE_MS) {
-    const result = buildProof({ file: config.proofFile, token: perks?.token ?? null, network: TOKEN_NETWORK, check: (a) => getToken(a, undefined, false), keyOf: readKey });
-    proof = { at: Date.now(), live, result };
-    result.catch(() => proof.result === result && (proof.result = null));
-  }
-  return proof.result;
 }
 
 /* ---- Signed reports ---- */
@@ -697,7 +591,7 @@ const ROUTES = {
   'GET /api/v1/wallet': async (req, res, url) => {
     const given = url.searchParams.get('address')?.trim();
     const address = readName(given) ? await addressOf(given, visitor(req)) : given;
-    const r = await checkedResult(req, address, undefined, () => apiLimit(req, checksPerMinute, keyWallets));
+    const r = await checkedResult(req, address, undefined, () => apiLimit(req, checksPerMinute));
     json(res, 200, {
       address: r.address,
       checkedAt: r.checkedAt,
@@ -712,7 +606,7 @@ const ROUTES = {
   },
 
   'GET /api/v1/token': async (req, res, url) => {
-    const r = await checkedToken(req, url.searchParams.get('address')?.trim(), undefined, () => apiLimit(req, tokensPerMinute, keyTokens));
+    const r = await checkedToken(req, url.searchParams.get('address')?.trim(), undefined, () => apiLimit(req, tokensPerMinute));
     json(res, 200, {
       address: r.address,
       checkedAt: r.checkedAt,
@@ -734,7 +628,7 @@ const ROUTES = {
   },
 
   'GET /api/v1/bitcoin': async (req, res, url) => {
-    const r = await checkedBitcoin(req, url.searchParams.get('address'), () => apiLimit(req, checksPerMinute, keyWallets));
+    const r = await checkedBitcoin(req, url.searchParams.get('address'), () => apiLimit(req, checksPerMinute));
     json(res, 200, {
       address: r.address,
       checkedAt: r.checkedAt,
@@ -775,8 +669,6 @@ const ROUTES = {
 
   'GET /api/bitcoin': async (req, res, url) => json(res, 200, await checkedBitcoin(req, url.searchParams.get('address'))),
 
-  'GET /api/proof': async (req, res) => json(res, 200, await getProof()),
-
   'GET /api/stats': (req, res) => {
     const { tokens, apps } = scores.read();
     json(res, 200, {
@@ -789,16 +681,13 @@ const ROUTES = {
   },
 
   // Key alerts. The list itself stays in the visitor's browser. It's only kept here while alerts are on.
-  'GET /api/watch': async (req, res) => {
-    const address = perks ? signin.who(session(req)) : null;
-    json(res, 200, { key: push.key, limit: await mayWatch(address), holderLimit: config.watchHolder, live: Boolean(perks), telegram: (telegram && telegram.name()) || null });
-  },
+  'GET /api/watch': (req, res) => json(res, 200, { key: push.key, limit: config.watchFree, telegram: (telegram && telegram.name()) || null }),
 
   'POST /api/watch': async (req, res) => {
     sameSite(req);
     if (!watchesPerMinute(visitor(req))) throw new HttpError(429, 'You’re checking too quickly. Give it a minute, then try again.');
     const { items } = await readJson(req, 12_000);
-    const list = readItems(items, await mayWatch(perks ? signin.who(session(req)) : null));
+    const list = readItems(items);
     json(res, 200, { items: await few(list, 3, async (i) => ({ kind: i.kind, address: i.address, state: await lookAt(i).catch(() => null) })) });
   },
 
@@ -807,12 +696,11 @@ const ROUTES = {
     if (!alertsPerHour(visitor(req))) throw new HttpError(429, 'You’ve changed your alerts too many times. Give it an hour, then try again.');
     const { endpoint, items } = await readJson(req, 12_000);
     if (!isEndpoint(endpoint)) throw new HttpError(400, 'Your browser’s notification service isn’t one we can use.');
-    const holder = (perks && signin.who(session(req))) || db.alertHolder(endpoint); // stays after the sign-in ends, and the balance is read each time
-    const list = readItems(items, await mayWatch(holder));
+    const list = readItems(items);
     if (!list.length) db.dropAlert(endpoint);
     else {
       if (!db.hasAlert(endpoint) && db.alertCount() >= MOST_ALERTS) throw new HttpError(503, 'All of our alert places are taken at the moment. You can still check your list here.');
-      db.putAlert(endpoint, list, holder, Date.now());
+      db.putAlert(endpoint, list, Date.now());
     }
     json(res, 200, {});
   },
@@ -822,13 +710,6 @@ const ROUTES = {
     const { endpoint } = await readJson(req);
     if (isEndpoint(endpoint)) db.dropAlert(endpoint); // only a browser's own alerts, never a Telegram chat's
     json(res, 200, {});
-  },
-
-  // A key for the public API, for a signed-in holder.
-  'POST /api/holder/key': async (req, res) => {
-    sameSite(req);
-    if (!signinsPerMinute(visitor(req))) throw new HttpError(429, 'You’ve tried too many times. Give it a minute, then try again.');
-    json(res, 200, apiKeys.make(await holder(req)));
   },
 
   'GET /api/exposure': (req, res) => json(res, 200, exposure.read()),
@@ -894,58 +775,6 @@ const ROUTES = {
     json(res, 200, await sealed(req, `wallet ${result.address} ${result.checkedAt}`, () => signer.sign(result)));
   },
 
-  'GET /api/holder': async (req, res) => {
-    if (!perks) return json(res, 200, { live: false });
-    const address = signin.who(session(req));
-    const { token } = perks;
-    const [balance, least] = address ? await Promise.all([balanceOf(address), leastNow()]) : [];
-    json(res, 200, {
-      live: true,
-      wallet: address ? { address, balance: token.format(balance), enough: balance >= least, needed: token.format(least) } : null,
-      votes: await perks.votes.list(address),
-    });
-  },
-
-  // Step 1 of signing in: the message to sign. Refused if signing would reveal a hidden key.
-  'POST /api/holder/start': async (req, res) => {
-    sameSite(req);
-    needPerks();
-    if (!signinsPerMinute(visitor(req))) throw new HttpError(429, 'You’ve tried too many times. Give it a minute, then try again.');
-    const { address } = await readJson(req);
-    const { status } = await checkedResult(req, address);
-    if (status === 'unseen') throw new HttpError(409, 'We haven’t seen this wallet’s key yet, and a signature could expose it, so we won’t ask you for one. If you’d like to use holder perks, keep your tokens in a wallet that has sent a transaction before.');
-    if (status === 'contract') throw new HttpError(409, 'This wallet is a smart contract. For now, only ordinary wallets can be used for holder sign-in.');
-    if (status !== 'seen') throw new HttpError(503, 'One of the networks didn’t answer, so we don’t know whether it’s safe for this wallet to sign. Give it a moment, then try again.');
-    json(res, 200, signin.start(address));
-  },
-
-  // Step 2: the signature.
-  'POST /api/holder/finish': async (req, res) => {
-    sameSite(req);
-    needPerks();
-    if (!signinsPerMinute(visitor(req))) throw new HttpError(429, 'You’ve tried too many times. Give it a minute, then try again.');
-    const { id, signature } = await readJson(req);
-    const done = signin.finish(id, signature);
-    if (!done) throw new HttpError(401, 'Either the message expired or the signature didn’t match your wallet. Please try again.');
-    json(res, 200, { address: done.address }, cookie(done.session, done.seconds));
-  },
-
-  'POST /api/holder/leave': (req, res) => {
-    sameSite(req);
-    signin.end(session(req));
-    json(res, 200, {}, cookie('', 0));
-  },
-
-  'POST /api/vote': async (req, res) => {
-    sameSite(req);
-    if (!votesPerMinute(visitor(req))) throw new HttpError(429, 'You’ve tried too many times. Give it a minute, then try again.');
-    const { id, option } = await readJson(req);
-    const address = await holder(req);
-    const problem = await perks.votes.cast(id, option, address);
-    if (problem) throw new HttpError(409, problem);
-    json(res, 200, { votes: await perks.votes.list(address) });
-  },
-
   // Many wallets at once, sent a line at a time: one line per wallet, then one signed report for them all.
   'POST /api/bulk': async (req, res) => {
     sameSite(req);
@@ -956,12 +785,9 @@ const ROUTES = {
     if (!addresses.length) throw new HttpError(400, 'Enter at least one wallet address.');
     if (addresses.length > MAX_BULK) throw new HttpError(400, `The limit is ${MAX_BULK} wallets at a time, and you pasted ${addresses.length}.`);
     if (bulkRunning >= MAX_BULK_RUNNING) throw new HttpError(503, 'We’re busy with other bulk checks at the moment. Give it a minute, then try again.');
-    if (!(perks ? votesPerMinute : bulkStartsPerHour)(visitor(req))) throw new HttpError(429, `You’ve tried too many times. Give it ${perks ? 'a minute' : 'an hour'}, then try again.`);
-    // For holders only once the token is live, and counted per wallet. Open to everyone until then.
-    const who = perks ? await holder(req) : visitor(req);
-    const perDay = perks ? holderBulkPerDay : bulkPerDay;
-    const used = perks && config.holderBulkPerDay > 1 ? `all ${config.holderBulkPerDay} of today’s bulk checks` : 'today’s bulk check';
-    if (!perDay.take(who)) throw new HttpError(429, `You’ve already used ${used}. The next one is available after midnight UTC.`);
+    const who = visitor(req);
+    if (!bulkStartsPerHour(who)) throw new HttpError(429, 'You’ve tried too many times. Give it an hour, then try again.');
+    if (!bulkPerDay.take(who)) throw new HttpError(429, 'You’ve already used today’s bulk check. The next one is available after midnight UTC.');
 
     let complete = false;
     let gone = false;
@@ -988,7 +814,7 @@ const ROUTES = {
       line({ error: 'We hit a problem on our side. Give it a moment, then try again.' });
     } finally {
       bulkRunning--;
-      if (!complete) perDay.giveBack(who); // only a finished check counts
+      if (!complete) bulkPerDay.giveBack(who); // only a finished check counts
     }
     res.end();
   },
@@ -1014,7 +840,6 @@ const ROUTES = {
 const PREVIEWS = {
   '/': ['Is your wallet’s key already public?', 'Find out whether your wallet’s public key is already on record, on Robinhood Chain and five other networks.'],
   '/app': ['VeilCheck Wallet Check', 'Enter a Robinhood Chain wallet address to learn whether its public key is already on record.'],
-  '/rewards': ['VeilCheck Holders Rewards', 'The benefits we’re planning for people who hold a VeilCheck token.'],
   '/token': ['Token Quantum Check', 'Find out who controls a token, and whether the public key that gives them control has already been seen.'],
   '/bulk': ['Bulk Wallet Check', 'Look up as many as 20 wallets together and receive all the results in a single signed report.'],
   '/approvals': ['Token Approvals', 'See which apps can spend your tokens on Robinhood Chain, and cancel the ones you don’t want.'],
@@ -1032,9 +857,8 @@ const PREVIEWS = {
   '/chain-exposure': ['Robinhood Chain Exposure', 'The amount held in large Robinhood Chain wallets whose public keys have already been seen, updated daily.'],
   '/bitcoin': ['Bitcoin Key Check', 'Find out whether a Bitcoin address has already revealed its public key.'],
   '/watch': ['Key Alerts', 'Get told when a wallet’s key is first seen, or when control of a token changes.'],
-  '/proof': ['VeilCheck Token Proof', 'The supply, wallets, locks and control of the VeilCheck token, beside what the network shows.'],
-  '/terms': ['VeilCheck Terms of Use', 'What you can expect from VeilCheck, what you can’t, and the risks of any token.'],
-  '/security': ['VeilCheck Security', 'How to report a security problem or a fake VeilCheck token privately.'],
+  '/terms': ['VeilCheck Terms of Use', 'What you can expect from VeilCheck, what you can’t, and the risks that stay with you.'],
+  '/security': ['VeilCheck Security', 'How to report a security problem, and how to spot a site that only pretends to be VeilCheck.'],
   '/stats': ['VeilCheck in Numbers', 'How much VeilCheck is used, counted without recording who used it.'],
   '/changes': ['What Changed on Robinhood Chain', 'New owners, keys seen for the first time and new scores among Robinhood Chain projects.'],
   '/exposure': ['Quantum Exposure Index', 'The amount held in large exchange wallets whose public keys have already been seen, updated daily.'],
@@ -1052,17 +876,16 @@ function previewTags(pathname, own) {
   <meta property="og:description" content="${about}">
   <meta property="og:url" content="${config.publicUrl}${path}">
   <meta property="og:image" content="${config.publicUrl}${image}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@VeilCheckApp">`;
+  <meta name="twitter:card" content="summary_large_image">`;
 }
 
 const FONTS = ['ibm-plex-mono-400', 'ibm-plex-mono-500', 'geist-sans-700'].map((name) => `<link rel="preload" href="/fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>\n  `).join('');
 // `own` is the title and picture of a page about one token or one result. Its words only ever hold plain letters and numbers.
 function finish(html, pathname, own) {
-  return stage(html, perks?.words)
+  return html
     .replace(/<title>[^<]*<\/title>/, (title) => (own ? `<title>${own.title} | VeilCheck</title>` : title))
     .replace('<!-- preview -->', () => previewTags(pathname, own))
-    .replace('<!-- top bar -->', () => topBar(pathname, perks?.words))
+    .replace('<!-- top bar -->', () => topBar(pathname))
     .replace('<!-- pages -->', () => footerNav(pathname))
     .replace('<body>', `<body class="${pathname === '/' ? 'site home' : isApp(pathname) ? 'app' : 'site'}">`)
     .replace('<link rel="stylesheet" href="/styles.css">', (link) => `${FONTS}${link}\n  <script src="/ready.js"></script>`)
@@ -1092,7 +915,7 @@ const sendMissing = async (req, res) => sendFile(req, res, finish(await readFile
 
 async function serveFile(req, res, pathname, own) {
   if (Object.hasOwn(WRITTEN, pathname)) {
-    return sendFile(req, res, finish(await renderPage(WRITTEN[pathname], perks?.words), pathname), TYPES['.html'], 'no-cache');
+    return sendFile(req, res, finish(await renderPage(WRITTEN[pathname]), pathname), TYPES['.html'], 'no-cache');
   }
   const path = normalize(join(PUBLIC, PAGES[pathname] ?? pathname));
   if (!path.startsWith(PUBLIC + sep)) throw new HttpError(404, 'Not found');
@@ -1135,38 +958,6 @@ const server = createServer(async (req, res) => {
   }
 });
 
-// Holder perks switch on here, once the token's settings are complete and its contract answers.
-let perksTimer;
-async function openPerks() {
-  if (!config.token.address) return console.log('  Holder perks: planned, not live (no HOLDER_TOKEN)');
-  const missing = missingSettings(config.token);
-  if (missing.length) return console.error(`  Holder perks: OFF. Fix these settings, then restart:\n    - ${missing.join('\n    - ')}`);
-  try {
-    const token = await openToken(config.token);
-    const votes = createVotes({ db, token, counting: config.token.voteCounting, file: config.token.votesFile });
-    perks = {
-      token,
-      votes,
-      words: {
-        address: token.address,
-        symbol: token.symbol,
-        minimum: token.minimum,
-        bulkPerDay: config.holderBulkPerDay === 1 ? 'one bulk check' : `${config.holderBulkPerDay} bulk checks`,
-        watchHolder: config.watchHolder,
-        apiPerMinute: config.holderApiPerMinute,
-        voteCounting: config.token.voteCounting === 'tokens' ? 'The more tokens a wallet holds, the more its vote counts.' : 'Every wallet has a single vote, no matter how many tokens it holds.',
-      },
-    };
-    const tick = () => votes.tick().catch((err) => console.error(err));
-    tick();
-    perksTimer = setInterval(tick, 60_000);
-    console.log(`  Holder perks: LIVE (${token.symbol}, at least ${token.minimum} worth, votes counted by ${config.token.voteCounting})`);
-  } catch (err) {
-    console.error(`  Holder perks: OFF, because the token couldn’t be read (${err.message}). Trying again in 30 seconds.`);
-    perksTimer = setTimeout(openPerks, 30_000);
-  }
-}
-
 server.listen(config.port, config.host, () => {
   console.log(`VeilCheck is running at http://localhost:${config.port}`);
   console.log(`  Signed reports: on (key ${signer.key.keyId})`);
@@ -1174,9 +965,8 @@ server.listen(config.port, config.host, () => {
   exposure.start().then(() => chainExposure.start()).then(() => scores.start()).then(() => config.findTokens && discovery.start());
   telegram && telegram.start();
   poster.start();
-  if (config.publicUrl && !config.storageSet && !backup) console.warn('  Storage: DATA_DIR isn’t set, and neither is a backup. If this host has no permanent disk, a restart erases votes, alerts, stats and score history.');
+  if (config.publicUrl && !config.storageSet && !backup) console.warn('  Storage: DATA_DIR isn’t set, and neither is a backup. If this host has no permanent disk, a restart erases alerts, stats and score history.');
   watch.start();
-  openPerks();
 });
 
 function shutdown() {
@@ -1187,7 +977,6 @@ function shutdown() {
   discovery.stop();
   poster.stop();
   telegram && telegram.stop();
-  clearInterval(perksTimer);
   const closed = new Promise((done) => server.close(done));
   server.closeAllConnections();
   Promise.all([closed, backup?.stop()]).then(() => process.exit(0));

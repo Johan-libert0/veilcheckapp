@@ -1,5 +1,4 @@
 // Looks once a day for Robinhood Chain tokens that pass the rule in project-scores.json, and adds them to the project scores.
-import { TOKEN_NETWORK } from './token-network.js';
 
 export const RULE = { holders: 1000, pools: 500_000, volume: 10_000 };
 const KEY = 'found-tokens';
@@ -9,7 +8,7 @@ const RETRY_MS = 3 * 60 * 60_000;
 const PAGES = 5; // of the pools traded most, 20 on each
 const MOST = 60; // tokens added in all, so a round of checks stays short
 const LOOKUPS = 12; // tokens looked at closely in one day
-const API = `https://api.geckoterminal.com/api/v2/networks/${TOKEN_NETWORK.priceSlug}`;
+const API = 'https://api.geckoterminal.com/api/v2/networks/robinhood';
 // Never added automatically.
 const LEFT_OUT = new Set(['0x39dbed3a2bd333467115de45665cc57f813c4571']);
 

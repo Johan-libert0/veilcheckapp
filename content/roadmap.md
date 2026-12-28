@@ -1,14 +1,14 @@
 ---
 title: Roadmap
 description: What VeilCheck can do now, what we're working towards next, and what might follow.
-updated: 27 December 2026
+updated: 28 December 2026
 ---
 
-Everything in the first list is working now, with a link to where you can try it. The second list holds plans that aren't live, arranged in the order we mean to build them. The third is about the VeilCheck token.
+Everything in the first list is working now, with a link to where you can try it. The second list holds plans that aren't live, arranged in the order we mean to build them.
 
 ## Live features
 
-You'll find VeilCheck at https://veilcheck.xyz, which is open to everyone. On X, we're [@VeilCheckApp](https://x.com/VeilCheckApp). If another address or account uses our name, it isn't ours.
+You'll find VeilCheck at https://veilcheck.xyz, which is open to everyone.
 
 ### Wallet check
 State: Live
@@ -45,13 +45,6 @@ What it does: Tells you when a watched key is seen for the first time, or when w
 How it works: Your list stays in your browser. If you turn alerts on, our server looks about every half hour and sends your browser a notification.
 What you can do with it: Notice when a wallet you thought was quiet sends something. Anyone can watch one address. Alerts can be late, so don't rely on them alone.
 
-### Token proof
-State: Live
-Link: [See the token proof](/proof)
-What it does: Shows what we've published about the VeilCheck token beside what the network shows, and says what isn't settled.
-How it works: We edit our side by hand. Once there's a token, our server reads its supply, control and our wallets from the network.
-What you can do with it: Check our claims for yourself.
-
 ### Stats
 State: Live
 Link: [See the numbers](/stats)
@@ -78,7 +71,7 @@ State: Live
 Link: [Check many wallets](/bulk)
 What it does: Looks up as many as 20 wallets together and gathers all the results in a single signed report.
 How it works: Enter the addresses with one on each line. You'll see every result the moment that wallet is done. We sign the report just like a single one, and it can be checked on the verify page.
-What you can do with it: Keep an eye on several wallets without having to check each one separately. <!-- before launch -->Anyone can use it once a day for free. Running more checks a day is a planned holder perk.<!-- end --><!-- after launch -->Only VeilCheck holders can use it.<!-- end -->
+What you can do with it: Keep an eye on several wallets without having to check each one separately. Anyone can use it once a day for free.
 
 ### Token Quantum Check
 State: Live
@@ -150,15 +143,6 @@ What it does: Saves your result as a file that can be proven genuine, with a pag
 How it works: Our server signs your result using ML-DSA-65 and SLH-DSA, a pair of NIST signature standards built to resist quantum computers. Through OpenTimestamps, it also sends the report's fingerprint to be recorded on Bitcoin, which normally takes a few hours. On the verify page, your browser checks both signatures and the Bitcoin record is looked up, all without uploading the file.
 What you can do with it: Have a dated record of your check, or pass it to someone who can confirm that it came from VeilCheck and hasn't been edited. It isn't proof of who owns the wallet.
 
-<!-- after launch -->
-### Holder perks
-State: Live since token launch day
-Link: [Use your perks](/rewards)
-What it does: Gives VeilCheck holders more key alerts, higher API limits, bulk wallet checks and a vote on project decisions.
-How it works: Connect a wallet holding {{minimum}} worth of {{symbol}} or more, then sign a free message, which moves no money. VeilCheck looks up the wallet's balance. You're only asked for the message when the wallet's key has been seen already.
-What you can do with it: Watch {{watchHolder}} addresses, make {{apiPerMinute}} API checks a minute, use {{bulkPerDay}} a day, and have your say whenever a vote is open.
-
-<!-- end -->
 ### Shareable result images
 State: Live
 Link: [Check a wallet](/app)
@@ -179,21 +163,6 @@ The problem it solves: Quantum computers and public keys aren't easy to follow, 
 What to expect: A brief explanation of the result you got. The AI may get things wrong. It won't recommend coins, predict prices or ask you for a seed phrase.
 Live when: You can see the AI box under a result on this site, visitors who ask a question get an answer that fits their result, and the Docs explain what the AI provider receives.
 
-<!-- before launch -->
-### Holder perks
-For: People who hold the VeilCheck token
-State: Planned, not live
-Link: [See the planned perks](/rewards)
-What it will do: Let holders watch 25 addresses, make 120 API checks a minute, run 15 bulk checks a day and vote on which project we check next.
-How it will work: Holders connect a wallet and sign a free message, which moves no money. VeilCheck then looks at whether the wallet has 0.015 ETH worth of the VeilCheck token or more. How many tokens that is depends on the price. You're only asked for the message when the wallet's key has been seen already, which means signing exposes nothing new. The more tokens a wallet holds, the more its vote counts.
-The problem it solves: People with lots of wallets to look after need more than one alert and one bulk check a day, busy apps need more than the free API limit, and what we build should be partly up to holders.
-What to expect: Single wallet checks, the score and signed reports remain free for all. Anyone can still run one bulk check a day.
-What changed: On 25 December 2026 we added browser alerts and higher API limits to the plan.
-The first vote: Which network VeilCheck should add next. It opens when perks go live, and stays open for 14 days.
-Not decided yet: When it starts.
-Live when: This site shows the minimum, and all four perks work for a wallet that meets it but not for one that falls short.
-
-<!-- end -->
 ### Telegram bot
 For: People and groups on Telegram
 State: Planned, not live
@@ -207,15 +176,15 @@ For: People who help the project
 State: Planned, not live
 What it will do: Give rewards to people who create guides, translate the site or report bugs.
 How it will work: A person will look at every entry, and the more serious a bug is, the more it will earn.
-Not decided yet: How big the community pool will be.
+Not decided yet: How big the rewards will be.
 Live when: This site shows the rules, and we've paid the first reward.
 
 ### Paid API access
-For: Apps that need more checks and don't want to hold a token
+For: Apps that need more checks
 State: Planned, not live
 What it will do: Let an app pay for more checks a minute than the free API gives.
-The problem it solves: A busy wallet or explorer would reach the free limit quickly. Higher limits for holders are part of Holder perks.
-Not decided yet: The limits, the price, and whether an app would pay with the VeilCheck token.
+The problem it solves: A busy wallet or explorer would reach the free limit quickly.
+Not decided yet: The limits and the price.
 Live when: The API page shows how to pay, and an app has done it.
 
 ### More networks
@@ -234,28 +203,6 @@ The problem it solves: At the moment, ETH and a few large tokens are all we coun
 Not decided yet: Which tokens to add, and where we'd get their prices.
 Live when: Wallet results show the new tokens, the score includes them, and they appear in the Docs.
 
-## VeilCheck token
-
-<!-- before launch -->
-Everything here is a plan. We haven't settled the details, and they may change. The [token proof page](/proof) shows what is settled.
-
-### The token
-State: Planned, not live
-What it could do: Unlock the holder perks explained under Upcoming features, including votes such as which project we check next.
-The network: Robinhood Chain.
-Not decided yet: When it will come, and the rest of the details.
-Staying safe: This site is where details will appear first. We'll never message you with an offer of tokens or an early price.
-
-<!-- end -->
-<!-- after launch -->
-### The token
-State: Live
-Link: [Holder perks](/rewards)
-Official contract address: `{{address}}`
-What it does: Gives wallets with {{minimum}} worth of {{symbol}} or more access to bulk wallet checks and holder voting.
-Staying safe: Before trusting any token, match it against the address above. We'll never be the first to message you with an offer of tokens.
-
-<!-- end -->
 ## Updates and rules
 
 This page is edited by hand whenever something changes. You'll find the date of the last edit at the top.
@@ -272,4 +219,3 @@ This page is edited by hand whenever something changes. You'll find the date of 
 - **One test per plan.** Everything under "Live when" has to be true before an upcoming feature joins the live list. Having the code finished doesn't count.
 - **Order, not dates.** Plans appear in the order we mean to build them, with no promised dates. To see when each change went live, read the [changelog](/changelog).
 - **Ideas stay separate.** Future plans join the upcoming list once we're able to say what they'll do, who they're for and how you can tell they're done.
-- **Changes stay visible.** When we change an upcoming feature or drop it, this page will say so and explain why.

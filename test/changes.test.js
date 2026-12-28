@@ -6,11 +6,9 @@ import { atom, compareControl, describe, plainName, publicChange, snapshot } fro
 import { openDb } from '../src/db.js';
 import { createDiscovery } from '../src/discover.js';
 import { createExposure } from '../src/exposure.js';
-import { contractSteps, proofSteps } from '../src/launch-check.js';
 import { nameHash, readName, resolveName } from '../src/names.js';
-import { createPoster, oauthHeader } from '../src/post.js';
+import { createPoster } from '../src/post.js';
 import { createScores } from '../src/project-scores.js';
-import { parseProof } from '../src/proof.js';
 import { createTelegram } from '../src/telegram.js';
 
 const address = (n) => '0x' + String(n).padStart(40, '0');
@@ -127,19 +125,13 @@ test('posts go out once, are tried again after an error, and old news stays unpo
   db.addChange(change(1));
   let fail = true;
   const sent = [];
-  const poster = createPoster({ db, site: 'https://example.com', log: quiet, targets: [{ name: 'X', send: async (text) => { if (fail) throw new Error('down'); sent.push(text); } }] });
+  const poster = createPoster({ db, site: 'https://example.com', log: quiet, targets: [{ name: 'Telegram', send: async (text) => { if (fail) throw new Error('down'); sent.push(text); } }] });
   await poster.tick();
   fail = false;
   await poster.tick();
   await poster.tick();
   assert.equal(sent.length, 1);
   assert.ok(sent[0].endsWith(`https://example.com/token/${address(1)}`) && sent[0].length < 280);
-});
-
-test('requests to X are signed the way X expects', () => {
-  const header = oauthHeader({ url: 'https://api.x.com/2/tweets', method: 'POST', keys: { apiKey: 'k', apiSecret: 's', token: 't', tokenSecret: 'u' }, nonce: 'n', time: 1 });
-  assert.ok(header.startsWith('OAuth oauth_consumer_key="k", '));
-  assert.ok(header.endsWith('oauth_signature="piCXmvDmecHxsynVzS3ojvkOwe8%3D"')); // worked out separately, in Python
 });
 
 test('the bot answers only its own commands, and only admins change a group’s list', async () => {
@@ -173,12 +165,4 @@ test('shared pictures are real PNG files of the right size, whatever a token is 
     countCard({ name: 'Index', wallets: 3, totals: { seen: usd(5), unseen: usd(0), contract: usd(0) }, at: '2027-01-01' }, 'example.com'),
   ]);
   for (const png of cards) assert.deepEqual([png.subarray(1, 4).toString(), png.readUInt32BE(16), png.readUInt32BE(20)], ['PNG', 1200, 630]);
-});
-
-test('the launch check asks for every detail, and names what still has control', () => {
-  const steps = proofSteps(parseProof(JSON.stringify({ supply: '1', wallets: [{ name: 'Team' }] })));
-  assert.deepEqual(steps.filter((s) => s.done).map((s) => s.name), ['Total supply']);
-  assert.equal(contractSteps({ tokens: [network('none', [holder(0, 'none', ['Owner'], { kind: 'nobody' })])], silent: [] }).every((s) => s.done), true);
-  assert.match(contractSteps({ tokens: [network('seen', [holder(1, 'seen', ['Can create tokens'])])], silent: [] })[0].fix, /Can create tokens/);
-  assert.match(contractSteps({ tokens: [network('unclear', [])], silent: [] })[0].fix, /owner\(\)/);
 });

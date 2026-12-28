@@ -7,7 +7,7 @@ const SAVED = 'veilcheck-watch';
 const short = (a) => `${a.slice(0, 8)}…${a.slice(-6)}`;
 const OFFLINE = 'The server couldn’t be reached. Check that you’re online, then try again.';
 const canAlert = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-let settings = null; // { key, limit, holderLimit, live }
+let settings = null; // { key, limit, telegram }
 let subscription = null;
 let busy = false;
 
@@ -212,10 +212,6 @@ async function start() {
     settings = await ask('/api/watch');
     const count = settings.limit === 1 ? 'one address' : `${settings.limit} addresses`;
     $('limit').textContent = `You can watch ${count}.`;
-    if (settings.limit < settings.holderLimit) {
-      const link = Object.assign(el('a', settings.live ? 'sign in' : 'planned holder perk'), { href: '/rewards' });
-      $('limit').append(...(settings.live ? [` Holders can watch ${settings.holderLimit}, after they `, link, '.'] : [` Watching up to ${settings.holderLimit} is a `, link, '.']));
-    }
     if (settings.telegram) {
       const bot = Object.assign(el('a', `@${settings.telegram}`), { href: `https://t.me/${settings.telegram}`, target: '_blank', rel: 'noopener noreferrer' });
       $('limit').append(' Prefer Telegram? Our bot is ', bot, '.');
