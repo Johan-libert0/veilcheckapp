@@ -459,7 +459,8 @@ footer .wrap>p{order:1;max-width:none;padding-top:1.25rem;border-top:1px solid v
 .foot{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(3,minmax(0,1fr));gap:2.25rem 1.5rem}
 .foot-name{font:400 17px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none}
 .foot-about p{max-width:27rem;margin-block:.9rem 1.4rem;font-size:1rem;line-height:1.5}
-.foot-x{display:flex;width:2.6rem;margin-top:.75rem;padding:0}
+.foot-social{display:flex;gap:.6rem;margin-top:.75rem}
+.foot-x{display:flex;width:2.6rem;padding:0}
 .foot h2{font:500 var(--t-note)/1.5 var(--sans);letter-spacing:-.025em;color:var(--dim)}
 .foot ul{list-style:none;padding:0;margin-top:1.1rem;display:grid;gap:.9rem;font-size:1.0625rem}
 .foot li a{color:var(--text);text-decoration:none}
