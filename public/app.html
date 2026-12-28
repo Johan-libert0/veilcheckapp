@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallet check | VeilCheck</title>
+  <meta name="description" content="Enter a Robinhood Chain wallet address to learn whether its public key is already on record, and what that might mean when large quantum computers arrive.">
+  <meta name="theme-color" content="#181817">
+  <!-- preview -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#address">Jump to the wallet check</a>
+
+  <!-- top bar -->
+  <div class="page">
+
+  <main>
+    <section class="token-start start" id="wallet-check">
+      <div class="wrap">
+        <h1>Is your wallet’s key already public?</h1>
+        <p class="lead">The moment you send a transaction, your wallet’s public key becomes permanent public record. One day, a powerful enough quantum computer might use it to work out your private key. Paste an address to find out where you stand, on Robinhood Chain and five other networks.</p>
+
+        <form class="check" id="form" novalidate>
+          <label for="address">Wallet address</label>
+          <div class="field">
+            <input id="address" name="address" type="text" placeholder="Paste an address, 0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="form-msg form-note">
+            <div id="check-button"><button type="submit" id="submit"><span id="submit-label">Check wallet</span></button></div>
+          </div>
+          <p id="form-msg" class="msg" role="alert"></p>
+          <div class="lookup" id="lookup" hidden>
+            <span id="loader"></span>
+            <span class="addr" id="lookup-address"></span>
+          </div>
+          <div class="progress" id="progress">
+            <div class="bar"><i id="bar"></i></div>
+            <ol id="steps">
+              <li data-network="robinhood">Robinhood Chain</li>
+              <li data-network="ethereum">Ethereum</li>
+              <li data-network="base">Base</li>
+              <li data-network="arbitrum">Arbitrum</li>
+              <li data-network="unichain">Unichain</li>
+              <li data-network="linea">Linea</li>
+            </ol>
+            <p id="progress-text">We check all six networks at once</p>
+          </div>
+        </form>
+        <p id="form-note" class="note">We only need your public address, and will never ask for a seed phrase or private key. <button type="button" class="link" id="sample">Try a large Robinhood Chain wallet</button></p>
+        <p class="to-bulk">Have more than one wallet? <a class="button" href="/bulk">Bulk check</a> <a class="button" href="/bitcoin">Bitcoin check</a> <a class="button" href="/watch">Key alerts</a></p>
+        <p class="note" id="checked" hidden></p>
+      </div>
+    </section>
+
+    <section class="result" id="result" tabindex="-1" aria-labelledby="verdict" hidden>
+      <div class="wrap">
+      <div class="reveal" id="reveal" aria-hidden="true" hidden></div>
+      <div class="outcome" id="r-outcome">
+        <div class="score">
+          <p aria-hidden="true"><span id="r-score"></span><small> / 100</small></p>
+          <p class="sr" id="r-score-text"></p>
+          <p id="r-score-why"></p>
+        </div>
+        <div class="card" id="r-card" inert>
+          <button type="button" class="slant" id="open-card" aria-haspopup="dialog"><canvas id="card" width="1200" height="675"></canvas></button>
+          <div class="actions">
+            <button type="button" id="save">Save image</button>
+            <a class="button quiet" id="share" target="_blank" rel="noopener noreferrer">Share on X</a>
+          </div>
+        </div>
+      </div>
+      <div class="verdict">
+        <p class="addr" id="r-address"></p>
+        <h2 id="verdict"></h2>
+        <p id="r-meaning"></p>
+        <p id="r-partial" class="warn" hidden></p>
+        <h3>Your next steps</h3>
+        <ul id="r-advice"></ul>
+        <div class="actions">
+          <button type="button" class="quiet" id="report">Signed report</button>
+        </div>
+        <p id="r-msg" class="msg" role="alert"></p>
+        <p><button type="button" class="link" id="again">Check another wallet</button></p>
+      </div>
+      <div class="evidence">
+        <table>
+          <caption>The same key works on every network, so a single “Yes” is all it takes</caption>
+          <thead><tr><th scope="col">Network</th><th scope="col">Sent</th><th scope="col">Holds</th><th scope="col">Seen</th></tr></thead>
+          <tbody id="r-chains"></tbody>
+        </table>
+      </div>
+      <form class="ai" id="ai" hidden>
+        <div>
+          <h3>Ask the AI about your result</h3>
+          <p class="note">The AI can see this result, but not your wallet address. It may get things wrong.</p>
+          <label for="question">What would you like to know? (optional)</label>
+          <div class="field">
+            <input id="question" type="text" maxlength="300" autocomplete="off" placeholder="Is it time to move my savings?">
+            <button type="submit" id="ask">Explain my result</button>
+          </div>
+        </div>
+        <p id="ai-answer" aria-live="polite"></p>
+      </form>
+      </div>
+    </section>
+
+    <dialog id="card-view" aria-label="Your result card">
+      <img id="card-image" alt="">
+      <form method="dialog"><button class="quiet">Close</button></form>
+    </dialog>
+
+    <section class="part" id="more">
+      <div class="wrap">
+        <h2>More on Robinhood Chain</h2>
+        <p>You’ll find each one on its own page.</p>
+        <ul class="rows">
+          <li><h3>Approvals</h3><p>See who can still spend your tokens on Robinhood Chain, and cancel the ones you don’t want.</p><a href="/approvals">See your approvals</a></li>
+          <li><h3>Safer send</h3><p>Check an address for mistakes and common scams before you send anything to it.</p><a href="/send">Check an address</a></li>
+          <li><h3>Project scores</h3><p>Well-known Robinhood Chain tokens and apps, scored by how exposed the keys in control of them are.</p><a href="/scores">See the scores</a></li>
+          <li><h3>Chain exposure</h3><p>The amount of money in large Robinhood Chain wallets whose keys are already public, added up once a day.</p><a href="/chain-exposure">See the count</a></li>
+          <li><h3>Move to safety</h3><p>Move long-term savings to an address whose key has never been seen, one step at a time.</p><a href="/move">Open the guide</a></li>
+          <li><h3>Project badge and widget</h3><p>Show the latest key check of your token on your own website. It’s free and updates itself.</p><a href="/badge">Get the badge</a></li>
+          <li><h3>Token check</h3><p>Find out who controls a token, and whether the public key that gives them control has already been seen.</p><a href="/token">Check a token</a></li>
+          <li><h3>Exchanges</h3><p>The amount held in large exchange wallets whose public keys have already been seen, updated daily.</p><a href="/exposure">See the count</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" id="reports">
+      <div class="wrap">
+        <h2>Save your proof</h2>
+        <p>Each check captures a single moment. With a signed report, you can prove what it showed.</p>
+        <ul class="rows">
+          <li><h3>Signed reports</h3><p>Save your result as a file signed with ML-DSA-65 and SLH-DSA, a pair of signature standards built to resist quantum computers. We send its fingerprint to be recorded on Bitcoin. Anyone can then confirm that it came from us and hasn’t been edited.</p><a href="/verify">Verify a report</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  <noscript><p class="wrap">Turn on JavaScript to check a wallet.</p></noscript>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

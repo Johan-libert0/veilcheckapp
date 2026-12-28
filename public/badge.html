@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The VeilCheck Badge | VeilCheck</title>
+  <meta name="description" content="Show the latest key check of your token on your own website.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#badge">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main>
+    <section class="token-start" id="badge">
+      <div class="wrap">
+        <h1>The VeilCheck badge and widget</h1>
+        <p class="lead">Show your visitors who could control your token, and whether that key has been seen. Both always have the latest result, and open the full check.</p>
+        <form class="check" id="badge-form" novalidate>
+          <label for="address">The token’s contract address</label>
+          <div class="field">
+            <input id="address" name="address" type="text" placeholder="Paste an address, 0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="form-msg">
+            <div id="badge-button"><button type="submit" id="submit"><span id="submit-label">Make badge</span></button></div>
+          </div>
+          <p id="form-msg" class="msg" role="alert"></p>
+        </form>
+        <p class="note">On Robinhood Chain, Ethereum, Base, Arbitrum, Unichain or Linea. The apps on our <a class="link" href="/scores">scores page</a> have badges too.</p>
+        <div id="made" class="made" tabindex="-1" aria-label="Your badge" hidden>
+          <p id="made-note" class="note" role="status"></p>
+          <h2 class="made-title">Small badge</h2>
+          <img id="preview" width="300" height="72" alt="">
+          <div class="code"><label for="html">For a website</label><textarea id="html" rows="3" readonly spellcheck="false"></textarea><button type="button" class="quiet" data-copy-from="html">Copy</button></div>
+          <div class="code"><label for="markdown">For GitHub or Markdown</label><textarea id="markdown" rows="3" readonly spellcheck="false"></textarea><button type="button" class="quiet" data-copy-from="markdown">Copy</button></div>
+          <h2 class="made-title">Large widget</h2>
+          <p class="note">Shows the score too, and a line of how it changed once we have two days to compare.</p>
+          <iframe id="widget" title="The widget, as visitors will see it" width="340" height="206"></iframe>
+          <div class="code"><label for="frame">For a website</label><textarea id="frame" rows="3" readonly spellcheck="false"></textarea><button type="button" class="quiet" data-copy-from="frame">Copy</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="badge-how">
+      <div class="wrap">
+        <h2>What the badge means</h2>
+        <ul class="rows">
+          <li><h3>It’s a result, not approval</h3><p>The badge shows what our check found, good or bad. It doesn’t mean VeilCheck recommends the token, or that it’s safe to buy.</p></li>
+          <li><h3>You can’t edit the result</h3><p>The badge and widget come from our server, so a project can’t change what it says. Anyone can copy a picture, though, so press it and read the real result here.</p></li>
+          <li><h3>It updates itself</h3><p>We check again about every six hours while people are viewing it. The date on it tells you when the check was made.</p></li>
+          <li><h3>It’s free</h3><p>Any token can use it, with no account. A better result can’t be bought.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/badge.js"></script>
+</body>
+</html>

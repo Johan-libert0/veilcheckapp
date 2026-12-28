@@ -1,0 +1,31 @@
+# Render reads this file to set the site up. Secrets never go in here: add them in the Render dashboard.
+services:
+  - type: web
+    name: veilcheck
+    runtime: node
+    plan: free
+    # Before the token launches, switch to permanent storage. This is a paid plan. Change "plan: free" to "plan: starter",
+    # remove the # from the four disk lines, and from the two DATA_DIR lines further down.
+    # disk:
+    #   name: veilcheck-data
+    #   mountPath: /data
+    #   sizeGB: 1
+    # The free way to keep data is the outside backup in the README: add its two settings in the dashboard.
+    region: frankfurt
+    buildCommand: npm ci --omit=dev --ignore-scripts
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      # - key: DATA_DIR
+      #   value: /data
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "3"
+      # Made once by Render and kept, so signed reports stay valid after a restart.
+      - key: SIGNING_SEED
+        generateValue: true

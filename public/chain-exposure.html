@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robinhood Chain Exposure | VeilCheck</title>
+  <meta name="description" content="The amount held in large Robinhood Chain wallets whose public keys have already been seen, updated daily.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#today">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main class="index">
+    <div class="head wrap">
+      <h1>Robinhood Chain Exposure</h1>
+      <p>The amount of money held in large Robinhood Chain wallets whose public keys are already out in the open. VeilCheck adds it up once a day.</p>
+    </div>
+    <div class="panel">
+    <section id="today">
+      <div class="wrap">
+        <p id="waiting" role="status">Fetching the latest count…</p>
+        <div id="headline" hidden>
+          <p class="figure" id="figure"></p>
+          <p class="figure-text" id="figure-text"></p>
+          <div class="whole" id="whole" role="img"></div>
+          <ul class="legend" id="legend"></ul>
+          <p class="note" id="counted"></p>
+          <div class="actions">
+            <button type="button" id="save-index">Save image</button>
+            <a class="button quiet" id="share-index" target="_blank" rel="noopener noreferrer">Share on X</a>
+          </div>
+          <p class="note safety">Any wallet in use will normally have a seen key, and no publicly known computer is able to exploit one today. This is no judgement on Robinhood Chain or the people who use it.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="details" hidden>
+      <section class="part" id="map">
+        <div class="wrap">
+          <h2>Every wallet</h2>
+          <p id="map-text">Each circle is one wallet. The more it holds, the larger the circle. Point at one to see it, or press it to check it again.</p>
+          <div class="bubbles" id="bubbles"></div>
+          <ul class="legend" id="map-legend"></ul>
+        </div>
+      </section>
+
+      <section class="part" id="over-time">
+        <div class="wrap">
+          <h2>Over time</h2>
+          <p id="time-text"></p>
+          <div class="line" id="line" hidden></div>
+          <details class="numbers" id="day-numbers" hidden>
+            <summary>View the numbers</summary>
+            <table>
+              <thead><tr><th scope="col">Day</th><th scope="col">Behind seen keys</th></tr></thead>
+              <tbody id="day-rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </section>
+
+      <section class="part" id="wallets">
+        <div class="wrap">
+          <h2>Largest wallets</h2>
+          <p>Pick any wallet to check it again now. Who owns them is unknown to us.</p>
+          <table class="largest">
+            <thead><tr><th scope="col">Rank</th><th scope="col">Wallet</th><th scope="col">Key</th><th scope="col">Value</th></tr></thead>
+            <tbody id="wallet-rows"></tbody>
+          </table>
+          <button type="button" class="quiet" id="more"></button>
+        </div>
+      </section>
+    </div>
+
+    <section class="part" id="counting">
+      <div class="wrap">
+        <h2>How we count it</h2>
+        <ul class="rows">
+          <li><h3>Which wallets</h3><p>133 ordinary wallets with $10,000 or more on Robinhood Chain on 25 December 2026. We looked at every wallet that sent or received at least $1,000 of USDG or WETH in one transfer during the day before. We leave out smart contracts, and addresses that nobody has a key for.</p></li>
+          <li><h3>What we add up</h3><p>The ETH, WETH, USDG, USDe and cbBTC these wallets hold on Robinhood Chain. We don’t include what they hold on other networks or have placed in apps.</p></li>
+          <li><h3>What “seen” means</h3><p>At least one transaction was sent from the wallet on Robinhood Chain, Ethereum, Base, Arbitrum, Unichain or Linea. The same key controls that address on all six, so one time is enough.</p></li>
+          <li><h3>What “unseen” means</h3><p>That address hasn’t sent a transaction that we could find. The key could still have been exposed on a network we don’t read, or through a signed message.</p></li>
+        </ul>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice. VeilCheck isn’t run or endorsed by Robinhood.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  <noscript><p class="wrap">Turn on JavaScript to see the index.</p></noscript>
+  </div>
+  <div class="tip" id="tip" aria-hidden="true" hidden></div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/exposure.js"></script>
+</body>
+</html>

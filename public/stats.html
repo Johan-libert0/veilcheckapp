@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stats | VeilCheck</title>
+  <meta name="description" content="How much VeilCheck is used, counted without recording who used it.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#main">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main id="main">
+    <div class="head wrap">
+      <h1>VeilCheck in Numbers</h1>
+      <p>How much VeilCheck is used. We show the real counts, even when they’re small.</p>
+    </div>
+    <div class="panel">
+    <section class="page-end">
+      <div class="wrap">
+        <p id="summary" role="status">Fetching the numbers…</p>
+        <table class="score-list stats" id="numbers" hidden>
+          <thead><tr><th scope="col">What we count</th><th scope="col">Number</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wrap">
+        <h2>How we count</h2>
+        <ul class="rows">
+          <li><h3>No names, no addresses</h3><p>We add one to a number. We don’t record who made a check or which wallet it was for.</p></li>
+          <li><h3>These aren’t visitors</h3><p>One person can make many checks, and apps using our API make checks too. We don’t know how many people use the site.</p></li>
+          <li><h3>Counts can start again</h3><p>If our server loses its storage, a count begins again from zero. The date beside it shows when it last began.</p></li>
+          <li><h3>Badges</h3><p>We count a token once when a browser loads its badge from another website. A few browsers don’t tell us, so the real number may be higher.</p></li>
+        </ul>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  <noscript><p class="wrap">Turn on JavaScript to see the numbers.</p></noscript>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/stats.js"></script>
+</body>
+</html>

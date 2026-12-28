@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holders Rewards | VeilCheck</title>
+  <meta name="description" content="The benefits we’re planning for people who hold a VeilCheck token.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <!-- top bar -->
+  <div class="page">
+
+  <main class="wrap" id="rewards">
+    <div class="head">
+      <h1>Holders Rewards</h1>
+      <p>The benefits <!-- before launch -->we’re planning <!-- end -->for people who hold a VeilCheck token.</p>
+    </div>
+    <!-- before launch -->
+    <div class="announce">
+      <p><strong>Holder Perks Are Planned</strong></p>
+      <p>People who hold a VeilCheck token would get more key alerts, higher API limits, extra bulk checks and a say in votes. That’s our plan, with the token intended for Robinhood Chain. Nothing here is live yet.</p>
+    </div>
+    <h2 class="rows-title">Planned Perks</h2>
+    <p class="rows-intro">Here’s how they’re meant to work. We may still change the details.</p>
+    <!-- end -->
+    <!-- after launch -->
+    <div class="announce">
+      <p><strong>Holder Perks Are Live</strong></p>
+      <p>To use your perks, hold {{minimum}} worth of {{symbol}} or more. As the price moves, so does the number of tokens you need, so keep a little extra.</p>
+      <p class="contract">The official contract address is <span class="addr">{{address}}</span></p>
+    </div>
+    <section class="access" id="access" data-symbol="{{symbol}}" data-minimum="{{minimum}}" aria-labelledby="access-title">
+      <h2 id="access-title">Your access</h2>
+      <p id="access-text" role="status">Connect the wallet where you keep your tokens.</p>
+      <div class="actions">
+        <button type="button" id="sign-in">Connect wallet</button>
+        <button type="button" class="quiet" id="refresh" hidden>Check my balance again</button>
+        <button type="button" class="quiet" id="leave" hidden>Sign out</button>
+      </div>
+      <p class="msg" id="access-msg" role="alert"></p>
+      <p class="note">We ask for a signature only when your key has been seen already, which means signing won’t expose anything new.</p>
+    </section>
+    <h2 class="rows-title">Your Perks</h2>
+    <!-- end -->
+    <ul class="rows perks">
+      <li>
+        <h3>More Key Alerts</h3>
+        <p>Watch many wallets and tokens together, and find out when a key is first seen or control changes.<!-- before launch --> Holders will be able to watch 25.<!-- end --><!-- after launch --> Holders can watch {{watchHolder}}.<!-- end --></p>
+        <h4>What to do</h4>
+        <ol>
+          <li>Use this page to sign in<!-- before launch -->, after perks go live<!-- end -->.</li>
+          <li>Open Key alerts and add your addresses.</li>
+          <li>Press <b>Turn on alerts</b> to be told in your browser.</li>
+        </ol>
+        <!-- before launch -->
+        <p class="note">For now, everyone can <a href="/watch">watch one address</a>.</p>
+        <!-- end -->
+        <!-- after launch -->
+        <a class="button" href="/watch">Open key alerts</a>
+        <!-- end -->
+      </li>
+      <li>
+        <h3>Higher API Limits</h3>
+        <p>Use our checks in your own app, more often.<!-- before launch --> Holders will get a key for 120 wallet checks a minute, where the free limit is 20.<!-- end --><!-- after launch --> Holders get a key for {{apiPerMinute}} wallet checks a minute, where the free limit is 20.<!-- end --></p>
+        <h4>What to do</h4>
+        <ol>
+          <li>Use this page to sign in<!-- before launch -->, after perks go live<!-- end -->.</li>
+          <li>Make a key, and keep it private like a password.</li>
+          <li>Send it with each request, as the <a href="/api#limits">API page</a> explains.</li>
+        </ol>
+        <!-- before launch -->
+        <p class="note">The API is <a href="/api">free to use</a> without a key.</p>
+        <!-- end -->
+        <!-- after launch -->
+        <button type="button" id="make-key">Make an API key</button>
+        <p class="note" id="key-msg" role="status">A new key replaces your old one.</p>
+        <code class="api-key" id="key" hidden></code>
+        <!-- end -->
+      </li>
+      <li>
+        <h3>Bulk Wallet Checks</h3>
+        <p>Look up as many as 20 wallets together and receive one signed report.<!-- before launch --> Holders will be able to run 15 bulk checks a day.<!-- end --><!-- after launch --> Holders get {{bulkPerDay}} a day.<!-- end --></p>
+        <h4>What to do</h4>
+        <ol>
+          <li>Use this page to sign in<!-- before launch -->, after perks go live<!-- end -->.</li>
+          <li>Go to the bulk check and paste your addresses, with one on each line.</li>
+          <li>Select <b>Check wallets</b>, then save the report.</li>
+        </ol>
+        <!-- before launch -->
+        <p class="note">For now, everyone can <a href="/bulk">run one bulk check a day</a>.</p>
+        <!-- end -->
+        <!-- after launch -->
+        <a class="button" href="/bulk">Open the bulk check</a>
+        <!-- end -->
+      </li>
+      <li>
+        <h3>Holder Voting</h3>
+        <p>Help decide which project we check next, and which network we add. Votes never change a score.<!-- before launch --> The more tokens a wallet holds, the more its vote will count.<!-- end --><!-- after launch --> {{voteCounting}}<!-- end --></p>
+        <h4>What to do</h4>
+        <ol>
+          <li>Use this page to sign in<!-- before launch -->, after perks go live<!-- end -->.</li>
+          <li>Pick an option in any open vote, then press <b>Vote</b>.</li>
+          <li>Hold on to your tokens until voting closes. We read balances once more before counting.</li>
+        </ol>
+        <!-- after launch -->
+        <a class="button" href="#voting">See the votes</a>
+        <!-- end -->
+      </li>
+    </ul>
+    <!-- before launch -->
+    <p class="note rows-note">The minimum will be 0.015 ETH worth of the token. How many tokens that is depends on the price, so if it drops, keeping your perks may take more of them.</p>
+    <!-- end -->
+    <!-- after launch -->
+    <section id="voting">
+      <h2 class="rows-title">Votes</h2>
+      <p class="rows-intro" id="no-votes">No votes are open at the moment. When there’s a new one, you’ll see it here.</p>
+      <p class="msg" id="votes-msg" role="alert"></p>
+      <ul class="votes" id="votes"></ul>
+    </section>
+    <!-- end -->
+
+    <h2 class="rows-title">Always the Same for Everyone</h2>
+    <ul class="rows">
+      <li><h3>Free single checks</h3><p>Checking one wallet, Bitcoin address or token stays free, with signed reports included.</p></li>
+      <li><h3>Scores aren’t for sale</h3><p>No one can buy a better score or a place on the list, with our token or anything else.</p></li>
+    </ul>
+
+    <h2 class="rows-title">Also Planned</h2>
+    <p class="rows-intro">None of these are live so far.</p>
+    <ul class="rows">
+      <li><h3>Community Rewards</h3><p>Rewards set aside for people who support VeilCheck by reporting bugs, translating the site or creating guides. With bugs, a more serious problem earns a bigger reward.</p></li>
+    </ul>
+    <!-- before launch -->
+    <p class="note rows-note">Both the token and its perks are still plans, and we haven’t set a date. You can read more on the <a href="/roadmap#veilcheck-token">Roadmap</a>, and see what we’ve settled on the <a href="/proof">token proof page</a>.</p>
+    <!-- end -->
+    <!-- after launch -->
+    <p class="note rows-note">See the <a href="/proof">token proof page</a>. Check any contract address against the one shown on this page, every time. We’ll never be the first to message you with an offer of tokens.</p>
+    <!-- end -->
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <!-- after launch -->
+  <script type="module" src="/holder.js"></script>
+  <!-- end -->
+</body>
+</html>

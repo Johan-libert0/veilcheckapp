@@ -1,0 +1,184 @@
+{
+  "listed": "2026-12-25",
+  "rule": "A selection of tokens with at least 1,000 holders, $500,000 in trading pools and $10,000 traded in a day, from GeckoTerminal. Most holders first.",
+  "tokens": [
+    {
+      "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "symbol": "WETH",
+      "name": "WETH"
+    },
+    {
+      "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "symbol": "USDG",
+      "name": "Global Dollar"
+    },
+    {
+      "address": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+      "symbol": "NVDA",
+      "name": "NVIDIA"
+    },
+    {
+      "address": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+      "symbol": "SPCX",
+      "name": "Space Exploration Technologies"
+    },
+    {
+      "address": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+      "symbol": "CASHCAT",
+      "name": "Cash Cat"
+    },
+    {
+      "address": "0xaf3d76f1834a1d425780943c99ea8a608f8a93f9",
+      "symbol": "AAPL",
+      "name": "Apple"
+    },
+    {
+      "address": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+      "symbol": "GOOGL",
+      "name": "Alphabet Class A"
+    },
+    {
+      "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 ETF Trust"
+    },
+    {
+      "address": "0xc0d6457c16cc70d6790dd43521c899c87ce02f35",
+      "symbol": "META",
+      "name": "Meta Platforms"
+    },
+    {
+      "address": "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e",
+      "symbol": "GLD",
+      "name": "SPDR Gold Shares"
+    },
+    {
+      "address": "0x6330d8c3178a418788df01a47479c0ce7ccf450b",
+      "symbol": "COIN",
+      "name": "Coinbase"
+    },
+    {
+      "address": "0xd5f3879160bc7c32ebb4dc785f8a4f505888de68",
+      "symbol": "QQQ",
+      "name": "Invesco QQQ"
+    },
+    {
+      "address": "0xec262a75e413fafd0df80480274532c79d42da09",
+      "symbol": "MSTR",
+      "name": "Strategy Inc."
+    },
+    {
+      "address": "0x51250b135174ca09450ec01c4aff73cf69dbb590",
+      "symbol": "NOVAAI",
+      "name": "NovaAI"
+    },
+    {
+      "address": "0x0b7c6c138dc75622f4200d157b13fb93e6bd94fa",
+      "symbol": "MOW",
+      "name": "MowCat"
+    },
+    {
+      "address": "0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5",
+      "symbol": "CRCL",
+      "name": "Circle Internet Group"
+    },
+    {
+      "address": "0xcec185eb182c47d1ba1efc84e6959e18cd620be4",
+      "symbol": "cbBTC",
+      "name": "Coinbase Wrapped BTC"
+    },
+    {
+      "address": "0x0339f5459fc690ac85f1782e15782a151b4a9e1b",
+      "symbol": "WALLET",
+      "name": "Wallet"
+    },
+    {
+      "address": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+      "symbol": "USDe",
+      "name": "USDe"
+    },
+    {
+      "address": "0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373",
+      "symbol": "ANT",
+      "name": "Anthropic"
+    },
+    {
+      "address": "0xafdae2f8a1b81b8b5f1253362a61f20fd4e80a0c",
+      "symbol": "2099",
+      "name": "Robinhood 2099"
+    },
+    {
+      "address": "0xce24439f2d9c6a2289f741120fe202248b666666",
+      "symbol": "U",
+      "name": "United Stables"
+    },
+    {
+      "address": "0x2d8d6f4a93acd7a916a5a654ec8b690ba3b3eadd",
+      "symbol": "STATICS",
+      "name": "Statics"
+    }
+  ],
+  "appRule": "Lending apps and exchanges with at least $1 million on Robinhood Chain, from DefiLlama. The address is the main contract named in its public code.",
+  "apps": [
+    {
+      "address": "0x9d53d5e3bd5e8d4cbfa6db1ca238aea02e651010",
+      "symbol": "Morpho Blue",
+      "name": "Lending"
+    },
+    {
+      "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+      "symbol": "Uniswap v4",
+      "name": "Exchange"
+    },
+    {
+      "address": "0x1f7d7550b1b028f7571e69a784071f0205fd2efa",
+      "symbol": "Uniswap v3",
+      "name": "Exchange"
+    },
+    {
+      "address": "0x8bceaa40b9acdfaedf85adf4ff01f5ad6517937f",
+      "symbol": "Uniswap v2",
+      "name": "Exchange"
+    },
+    {
+      "address": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+      "symbol": "PancakeSwap v3",
+      "name": "Exchange"
+    },
+    {
+      "address": "0x2a53833cc95548cf52c7b159110e22d3a9018f32",
+      "symbol": "Metric",
+      "name": "Exchange"
+    },
+    {
+      "address": "0xc63d7338c178e805c544b8f897066bd3bbcbe136",
+      "symbol": "Aero Slipstream",
+      "name": "Exchange"
+    },
+    {
+      "address": "0xe0c4ceb92d08ca985bb70fe0a22feb121a9854a8",
+      "symbol": "Ramses v2",
+      "name": "Exchange"
+    },
+    {
+      "address": "0xe4153eb04417be05b8d6b2222e4cdd8ae674ee76",
+      "symbol": "Lista Lending",
+      "name": "Lending"
+    },
+    {
+      "address": "0xe51960f1b45f1c9fb6d166e6a884f866fc70433b",
+      "symbol": "SushiSwap v3",
+      "name": "Exchange"
+    },
+    {
+      "address": "0x1ac9db4a2608ba45d6127b1737949b51bb54b7f3",
+      "symbol": "up v3",
+      "name": "Exchange"
+    },
+    {
+      "address": "0x7ed03a856d52172f9501ab0176f184bad287e546",
+      "symbol": "LayerBank",
+      "name": "Lending"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Quantum Check | VeilCheck</title>
+  <meta name="description" content="Find out who controls a token, and whether the public key that gives them control has already been seen.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#token-check">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main>
+    <section class="token-start" id="token-check">
+      <div class="wrap">
+        <h1>Token Quantum Check</h1>
+        <p class="lead">Might a quantum computer seize control of this token one day? Enter a token on Robinhood Chain, Ethereum, Base, Arbitrum, Unichain or Linea to find out who controls it, and whether the public key that gives them control has been seen.</p>
+
+        <form class="check" id="token-form" novalidate>
+          <label for="address">The token’s contract address</label>
+          <div class="field">
+            <input id="address" name="address" type="text" placeholder="Paste an address, 0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="form-msg form-note">
+            <div id="token-button"><button type="submit" id="submit"><span id="submit-label">Check token</span></button></div>
+          </div>
+          <p id="form-msg" class="msg" role="alert"></p>
+          <div class="lookup" id="lookup" hidden>
+            <span id="loader"></span>
+            <span class="addr" id="lookup-address"></span>
+          </div>
+          <div class="progress">
+            <div class="bar"><i id="bar"></i></div>
+            <ol id="steps">
+              <li data-network="robinhood">Robinhood Chain</li>
+              <li data-network="ethereum">Ethereum</li>
+              <li data-network="base">Base</li>
+              <li data-network="arbitrum">Arbitrum</li>
+              <li data-network="unichain">Unichain</li>
+              <li data-network="linea">Linea</li>
+            </ol>
+            <p id="progress-text">We check all six networks at once</p>
+          </div>
+        </form>
+        <p id="form-note" class="note">Enter the contract address of the token, not of your wallet. <!-- after launch --><button type="button" class="link" data-try="{{address}}">Check the VeilCheck token</button> <!-- end --><button type="button" class="link" data-try="0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168">Try USDG on Robinhood Chain</button> or <a class="link" href="/scores">see how Robinhood Chain projects score</a></p>
+      </div>
+    </section>
+
+    <section class="token-result" id="result" tabindex="-1" aria-label="Result" hidden>
+      <div class="wrap">
+        <div class="reveal" id="reveal" aria-hidden="true" hidden></div>
+        <div id="t-networks"></div>
+        <p class="note" id="t-silent" hidden></p>
+        <p class="token-warning"><strong>Don’t treat this as a safety rating.</strong> It looks at a single future risk. Scams, hidden fees and whether you should buy a token are outside what it checks. Token names are easy to copy, so match the address against the project’s official one.</p>
+        <div class="actions">
+          <button type="button" id="save">Save image</button>
+          <a class="button quiet" id="share" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <button type="button" class="quiet" id="report">Signed report</button>
+          <a class="button quiet" id="badge">Get the badge</a>
+          <button type="button" class="quiet" id="again">Check another token</button>
+        </div>
+        <p class="msg" id="t-msg" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="part" id="record" hidden>
+      <div class="wrap">
+        <h2>On record</h2>
+        <p id="record-text"></p>
+        <div class="line" id="record-line" hidden></div>
+        <details class="numbers" id="record-numbers" hidden>
+          <summary>View the numbers</summary>
+          <table>
+            <thead><tr><th scope="col">Day</th><th scope="col">Score</th></tr></thead>
+            <tbody id="record-rows"></tbody>
+          </table>
+        </details>
+        <ol class="changes" id="record-changes"></ol>
+      </div>
+    </section>
+
+    <section class="part" id="token-how">
+      <div class="wrap">
+        <h2>How tokens become exposed</h2>
+        <p>Behind many tokens is a wallet with special powers. Anyone holding that wallet’s private key can use them.</p>
+        <ol class="rows">
+          <li><h3>Someone holds control</h3><p>The wallet in control might be able to create tokens, pause transfers, block wallets or swap out the token’s code.</p></li>
+          <li><h3>The key is revealed</h3><p>Once that wallet sends something for the first time, its public key stays on record permanently.</p></li>
+          <li><h3>Today</h3><p>There’s nothing unusual in that, and no computer known to the public can work backwards from a public key to its private key.</p></li>
+          <li><h3>One day</h3><p>A large and reliable quantum computer might be able to. From then on, a single key could affect every holder of the token.</p></li>
+        </ol>
+        <table class="points results">
+          <caption class="sr">The meaning of each result</caption>
+          <thead><tr><th scope="col">Result</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Controlling key seen</th><td>One or more keys with power over the token are already public. With a shared wallet, that means enough of its signers’ keys.</td></tr>
+            <tr><th scope="row">Seen key may have control</th><td>There’s a seen key behind another contract, but we can’t tell exactly which actions it’s allowed to take.</td></tr>
+            <tr><th scope="row">Controlling key unseen</th><td>We know which key is in control and haven’t seen it anywhere. Its wallet will reveal it by sending something for the first time.</td></tr>
+            <tr><th scope="row">Run by a contract</th><td>Control belongs to a contract, for example a voting system, and we couldn’t trace it back to a wallet.</td></tr>
+            <tr><th scope="row">Control given up</th><td>Ownership was passed to an address that nobody has a key for, and we found no one else in control.</td></tr>
+            <tr><th scope="row">Can’t tell</th><td>There’s no standard record of who controls the token, or the record leaves some of them out.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" id="token-limits">
+      <div class="wrap">
+        <h2>What it can’t show you</h2>
+        <p>We rely on the public records of each token, and they can leave part of the story out.</p>
+        <ul class="rows">
+          <li><h3>Hidden control</h3><p>Some tokens give their powers unusual names. We could miss one that we don’t recognise.</p></li>
+          <li><h3>Keys revealed elsewhere</h3><p>A key might have been exposed on a network we don’t cover, or through a signed message. Neither is visible to us.</p></li>
+          <li><h3>Who owns a wallet</h3><p>You’ll see which address is in control, but not which person or company is behind it.</p></li>
+          <li><h3>If the token is yours</h3><p>If you give up control, there’s no owner key left. If you have to keep control, you’ll be less exposed with a shared wallet whose signers’ keys haven’t been seen. Giving up control is permanent, so get advice before you change a live contract.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice. Being able to check a token here doesn’t mean VeilCheck recommends it.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  <noscript><p class="wrap">Turn on JavaScript to check a token.</p></noscript>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/token.js"></script>
+</body>
+</html>

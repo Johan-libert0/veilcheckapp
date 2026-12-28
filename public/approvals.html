@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Approvals | VeilCheck</title>
+  <meta name="description" content="See which apps can spend your tokens on Robinhood Chain, and cancel the ones you don’t want.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#main">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main id="main">
+    <section class="token-start" id="wallet-check">
+      <div class="wrap">
+        <h1>Who can spend your tokens?</h1>
+        <p class="lead">Apps ask for permission to move your tokens, and that permission normally stays open after you’ve finished. See every one we can find on Robinhood Chain, and cancel those you don’t want.</p>
+        <form class="check" id="form" novalidate>
+          <label for="address">Wallet address</label>
+          <div class="field">
+            <input id="address" type="text" placeholder="Paste an address, 0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="form-msg form-note">
+            <div><button type="submit" id="submit">Find approvals</button></div>
+          </div>
+          <p id="form-msg" class="msg" role="alert"></p>
+          <p id="progress" class="bulk-progress" role="status"></p>
+        </form>
+        <p id="form-note" class="note">Looking is free and needs no signature. A wallet that has been busy can take about a minute. We will never ask for a seed phrase or private key.</p>
+      </div>
+    </section>
+
+    <section class="token-result" id="result" tabindex="-1" aria-labelledby="r-title" hidden>
+      <div class="wrap">
+        <div class="token-box" id="box">
+          <p class="token-name"><strong id="r-count"></strong><span id="r-address" class="addr"></span></p>
+          <h2 id="r-title"></h2>
+          <p class="soft" id="r-text"></p>
+          <ul class="token-notes" id="r-notes"></ul>
+        </div>
+        <p id="owner-note" class="note" hidden></p>
+        <p id="cancel-msg" class="say-msg" role="status"></p>
+        <ul class="watch-list approvals" id="list"></ul>
+        <p class="token-warning"><strong>Cancelling is a transaction.</strong> Your own wallet shows it to you first, and it costs a small network fee in ETH. It takes the permission away and moves none of your tokens.</p>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wrap">
+        <h2>What to look for</h2>
+        <ul class="rows">
+          <li><h3>Unlimited amounts</h3><p>Many apps ask for no limit, so you only have to approve once. If that app is ever attacked, everything you hold of that token is within reach.</p></li>
+          <li><h3>Personal wallets</h3><p>Apps use contracts. If a personal wallet can spend your tokens, that’s often a scam. We put those first.</p></li>
+          <li><h3>Permit2</h3><p>A shared contract that many exchanges use. You approve it once, and it hands out smaller permissions with an end date. We list both kinds.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wrap">
+        <h2>What we can miss</h2>
+        <ul class="rows">
+          <li><h3>Permissions you signed</h3><p>Some are given with a signed message that somebody else sends in. We only see those if your wallet also sent something around the same time.</p></li>
+          <li><h3>Other networks</h3><p>This looks at Robinhood Chain only. An approval on Ethereum, Base or any other network won’t be in the list.</p></li>
+          <li><h3>Money already taken</h3><p>Cancelling stops the next move. It can’t bring anything back, and it doesn’t help if someone has your seed phrase.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  <noscript><p class="wrap">Turn on JavaScript to use this page.</p></noscript>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/approvals.js"></script>
+</body>
+</html>

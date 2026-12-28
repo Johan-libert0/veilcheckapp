@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin Key Check | VeilCheck</title>
+  <meta name="description" content="Find out whether a Bitcoin address has already revealed its public key.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#main">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main id="main">
+    <section class="token-start">
+      <div class="wrap">
+        <h1>Has your Bitcoin key been revealed?</h1>
+        <p class="lead">Most Bitcoin addresses hide their public key until the first time they spend. After that it’s on record permanently, and a powerful enough quantum computer might one day use it. Paste an address to see where it stands.</p>
+        <form class="check" id="form" novalidate>
+          <label for="address">Bitcoin address</label>
+          <div class="field">
+            <input id="address" type="text" placeholder="Starts with 1, 3 or bc1" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" aria-describedby="form-msg form-note">
+            <div><button type="submit" id="submit">Check address</button></div>
+          </div>
+          <p id="form-msg" class="msg" role="alert"></p>
+        </form>
+        <p id="form-note" class="note">We only need a public address, and will never ask for a seed phrase or private key. <button type="button" class="link" id="sample">Try the first Bitcoin address</button></p>
+      </div>
+    </section>
+
+    <section class="token-result" id="result" tabindex="-1" aria-labelledby="r-title" hidden>
+      <div class="wrap">
+        <div class="reveal" id="reveal" aria-hidden="true" hidden></div>
+        <div class="token-box" id="box">
+          <p class="token-name"><strong id="r-score"></strong><span id="r-address" class="addr"></span></p>
+          <p class="state" id="r-state"></p>
+          <h2 id="r-title"></h2>
+          <p class="soft" id="r-text"></p>
+          <ul class="token-notes" id="r-notes"></ul>
+          <div class="actions"><a class="button" id="r-watch">Watch this address</a><a class="button" id="r-explorer" target="_blank" rel="noopener noreferrer">See it on an explorer</a></div>
+        </div>
+        <p class="token-warning"><strong>A seen key is no emergency.</strong> No publicly known computer is able to exploit one today. Anyone telling you to “migrate” urgently, or asking for your seed phrase, is a scammer.</p>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wrap">
+        <h2>How each kind of address works</h2>
+        <ul class="rows">
+          <li><h3>Starts with 1 or bc1q</h3><p>The address holds a scrambled fingerprint of the key. Receiving keeps the key hidden, and the first time you spend reveals it.</p></li>
+          <li><h3>Starts with 3, or a long bc1q</h3><p>The address stands for a set of rules, such as a shared wallet. Spending reveals the rules, and normally the keys inside them.</p></li>
+          <li><h3>Starts with bc1p (Taproot)</h3><p>The key is part of the address itself, so it’s public from the moment someone sees the address. That’s how Taproot is designed.</p></li>
+          <li><h3>Using an address again</h3><p>Any bitcoin that arrives after the first spend sits behind a key that’s already public. Most wallets give you a new address each time to avoid that.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wrap">
+        <h2>What this check covers</h2>
+        <ul class="rows">
+          <li><h3>One address at a time</h3><p>A Bitcoin wallet normally has many addresses, each with its own key. This looks at the one you enter. Never paste an extended key (xpub) into a website.</p></li>
+          <li><h3>The same key elsewhere</h3><p>One key can make several addresses. For those starting with 1 or a short bc1q, we also look at the other common addresses made from that key.</p></li>
+          <li><h3>What we can’t see</h3><p>A key can also be revealed by a signed message, by sharing an xpub, or on another coin that uses the same key.</p></li>
+          <li><h3>The score</h3><p>It uses the same points as the wallet check: 5 for an unseen key, or 60 for a seen one plus up to 40 for the bitcoin behind it. <a href="/how#score">See the points</a></p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  <noscript><p class="wrap">Turn on JavaScript to check an address.</p></noscript>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/bitcoin.js"></script>
+</body>
+</html>

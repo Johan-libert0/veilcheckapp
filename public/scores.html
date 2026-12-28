@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robinhood Chain Project Scores | VeilCheck</title>
+  <meta name="description" content="How exposed the keys behind well-known Robinhood Chain tokens and apps are to future quantum computers.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#list">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main>
+    <div class="head wrap">
+      <h1>Robinhood Chain Project Scores</h1>
+      <p>How exposed the keys behind well-known Robinhood Chain tokens and apps are to future quantum computers. Scores go up to 100, and lower is better.</p>
+    </div>
+    <div class="panel">
+    <section class="page-end" id="list">
+      <div class="wrap">
+        <p id="summary" role="status">Fetching the scores…</p>
+        <div class="week" id="week" hidden>
+          <h2 class="list-title">Biggest changes this week</h2>
+          <p id="week-text"></p>
+          <ol class="movers" id="week-list"></ol>
+          <p><a href="/changes">See everything that changed</a></p>
+        </div>
+        <h2 class="list-title">Tokens</h2>
+        <table class="score-list" id="tokens" hidden>
+          <thead><tr><th scope="col">Token</th><th scope="col">Score</th><th scope="col" class="trend-cell">90 days</th><th scope="col">Control</th><th scope="col">Details</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <h2 class="list-title" id="apps-title">Apps</h2>
+        <table class="score-list" id="apps" hidden>
+          <thead><tr><th scope="col">App</th><th scope="col">Score</th><th scope="col" class="trend-cell">90 days</th><th scope="col">Control</th><th scope="col">Details</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="token-warning"><strong>Don’t treat this as a safety rating.</strong> Seen keys are normal, and no publicly known computer is able to exploit one today. Some powers are small, such as setting a fee. Nothing here tells you about scams, hidden fees, code faults or whether you should buy a token or use an app.</p>
+        <p class="to-bulk">Is one of these yours? <a class="button" href="/badge">Get the badge</a></p>
+      </div>
+    </section>
+
+    <section class="part" id="list-how">
+      <div class="wrap">
+        <h2>How we work out the scores</h2>
+        <ul class="rows">
+          <li><h3>Which tokens</h3><p>A selection of Robinhood Chain tokens that had 1,000 holders or more, at least $500,000 in trading pools, and at least $10,000 traded in a day on 25 December 2026. We got the figures from GeckoTerminal. Once a day, we add new tokens that pass the same rule. Not every token that passes is here. No one paid for a place.</p></li>
+          <li><h3>Which apps</h3><p>Lending apps and exchanges with at least $1 million on Robinhood Chain on 25 December 2026, according to DefiLlama. We check each app’s main contract. Some, including Lighter, Arcus, Fables and Longbow, aren’t here because we couldn’t confirm which contract that is.</p></li>
+          <li><h3>What we check</h3><p>Who has the power to create tokens, pause transfers, block wallets, set fees or change the code, and whether those keys have been seen. A project with a seen key starts at 60, and each power that key holds adds more. <a href="/docs#project-scores">See the points</a></p></li>
+          <li><h3>No score</h3><p>When control ends at a contract, or there’s no full record of it, we can’t say how exposed the project is. We show a dash and don’t guess.</p></li>
+          <li><h3>How often it updates</h3><p>Once every six hours. When a network doesn’t answer, you’ll see the last check that finished, along with its date.</p></li>
+          <li><h3>If a token is missing</h3><p>Enter its contract address in the <a href="/token">token check</a>, which gives the same score on Robinhood Chain, Ethereum, Base, Arbitrum, Unichain and Linea.</p></li>
+        </ul>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice. Being on this list doesn’t mean VeilCheck recommends a project.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/scores.js"></script>
+</body>
+</html>

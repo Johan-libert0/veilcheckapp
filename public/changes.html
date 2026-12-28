@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Changed on Robinhood Chain | VeilCheck</title>
+  <meta name="description" content="New owners, keys seen for the first time and new scores among Robinhood Chain projects.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#list">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main>
+    <div class="head wrap">
+      <h1>What Changed on Robinhood Chain</h1>
+      <p>New owners, keys seen for the first time and new scores, noticed by our regular checks.</p>
+    </div>
+    <div class="panel">
+    <section class="page-end" id="list">
+      <div class="wrap">
+        <p id="state" role="status">Fetching the latest changes…</p>
+        <ol class="changes" id="changes"></ol>
+        <button type="button" id="older" hidden>Show older changes</button>
+        <p class="token-warning"><strong>A change isn’t a warning.</strong> Projects have good reasons to pass on control, and any wallet in use shows its key sooner or later. No publicly known computer is able to exploit a seen key today.</p>
+        <p class="to-bulk">Prefer another way to follow this? <a class="button" href="/changes.xml">Feed</a> <a class="button" href="/api#changes">API</a> <a class="button" href="/watch">Key alerts</a></p>
+      </div>
+    </section>
+
+    <section class="part" id="list-how">
+      <div class="wrap">
+        <h2>What we look for</h2>
+        <ul class="rows">
+          <li><h3>Control changed</h3><p>A power over a project, such as creating tokens or changing the code, moved to another address.</p></li>
+          <li><h3>A key was seen</h3><p>A wallet in control, or one from our daily counts, sent something for the first time that we could find.</p></li>
+          <li><h3>Control given up</h3><p>Ownership went to an address nobody has a key for, and we found no one else in control.</p></li>
+          <li><h3>How often</h3><p>We check projects about every six hours, and count large wallets once a day. A change can take that long to show up here. If a network doesn’t answer, we wait for a full answer and don’t guess.</p></li>
+        </ul>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice. Being on this list doesn’t mean VeilCheck recommends a project.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/changes.js"></script>
+</body>
+</html>

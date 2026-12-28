@@ -1,0 +1,12 @@
+{
+  "name": "veilcheck",
+  "version": "0.1.0",
+  "description": "See exposed keys, open token approvals and risky addresses on Robinhood Chain, from your terminal.",
+  "type": "module",
+  "bin": { "veilcheck": "veilcheck.mjs" },
+  "files": ["veilcheck.mjs", "README.md"],
+  "engines": { "node": ">=18" },
+  "homepage": "https://veilcheck.xyz/terminal",
+  "keywords": ["veilcheck", "robinhood-chain", "wallet", "approvals", "security"],
+  "license": "UNLICENSED"
+}

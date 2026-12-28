@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Move to Safety | VeilCheck</title>
+  <meta name="description" content="Move long-term savings to an address whose key has never been seen, one step at a time.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#move">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main>
+    <section class="token-start" id="move">
+      <div class="wrap">
+        <h1>Move to safety</h1>
+        <p class="lead">For savings you won’t touch for years. You’ll move them to a new address whose key has never been seen, and check each step here. There’s no rush, because no publicly known computer is able to exploit a seen key today.</p>
+        <p class="note"><strong>You do the moving in your own wallet.</strong> VeilCheck can’t move money, and will never ask for a seed phrase, a private key or a signature here.</p>
+
+        <ol class="guide">
+          <li>
+            <h2>Check your old address</h2>
+            <p>If its key hasn’t been seen, you don’t need to move at all.</p>
+            <form class="check" id="old-form" novalidate>
+              <label for="old">Old address</label>
+              <div class="field">
+                <input id="old" type="text" placeholder="Paste an address, 0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="old-msg">
+                <div id="old-button"><button type="submit" id="old-submit"><span id="old-label">Check</span></button></div>
+              </div>
+              <p id="old-msg" class="answer" role="status"></p>
+            </form>
+          </li>
+          <li>
+            <h2>Create a new address</h2>
+            <p>In your own wallet app or hardware wallet, add a new account. It gets its own key, even inside the same wallet. Setting up a new recovery phrase keeps the two fully apart, as long as you write it down and keep it offline.</p>
+          </li>
+          <li>
+            <h2>Check the new address</h2>
+            <p>It should have no sightings. Copy it from your wallet, then compare the first and last characters.</p>
+            <form class="check" id="new-form" novalidate>
+              <label for="new">New address</label>
+              <div class="field">
+                <input id="new" type="text" placeholder="Paste an address, 0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="new-msg">
+                <div id="new-button"><button type="submit" id="new-submit"><span id="new-label">Check</span></button></div>
+              </div>
+              <p id="new-msg" class="answer" role="status"></p>
+            </form>
+          </li>
+          <li>
+            <h2>Send a small test</h2>
+            <p>Send a little from the old address to the new one. You’ll pay a network fee, and receiving never reveals the new key. Wait until your wallet says it’s done, then check here.</p>
+            <button type="button" id="test" disabled>Check the test arrived</button>
+            <p class="answer" id="test-msg" role="status">First check the new address in step 3.</p>
+          </li>
+          <li>
+            <h2>Move the rest</h2>
+            <p>Each network and each token needs its own transfer. Keep a little ETH in the old address until the end, because it pays the fees. Money locked in an app has to be taken out first. In some countries moving or swapping has tax rules, so check yours.</p>
+          </li>
+          <li>
+            <h2>Keep the new address quiet</h2>
+            <p>Its key stays hidden until the first time it sends something or signs a message, on any network. Use another wallet for apps and everyday spending, and keep this one for savings.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="part" id="move-know">
+      <div class="wrap">
+        <h2>Good to know</h2>
+        <ul class="rows">
+          <li><h3>It lowers one risk</h3><p>A hidden key gives a future quantum computer nothing to work from. It doesn’t protect you from scams, a stolen seed phrase or a lost backup, and those are bigger dangers today.</p></li>
+          <li><h3>The old key stays public</h3><p>Moving doesn’t hide it again. Anything you leave behind, or send there later, has the same exposure as before.</p></li>
+          <li><h3>People can link the two</h3><p>The transfer is public, so anyone can see that both addresses may belong to the same person.</p></li>
+          <li><h3>Never let someone hurry you</h3><p>A message that says you must “migrate” now, or asks you to connect or type a seed phrase, is a scam.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/move.js"></script>
+</body>
+</html>

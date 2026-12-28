@@ -1,0 +1,5 @@
+Contact: https://x.com/VeilCheckApp
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://veilcheck.xyz/.well-known/security.txt
+Policy: https://veilcheck.xyz/security

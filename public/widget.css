@@ -1,0 +1,27 @@
+/* The widget that projects show inside their own site (src/widget.js). It fills whatever space it's given. */
+@font-face{font-family:"Geist Sans";src:url(/fonts/geist-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-500.woff2) format("woff2");font-weight:500 800;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:transparent}
+body{font:400 12px/1.4 "IBM Plex Mono",ui-monospace,Consolas,Menlo,monospace;color:#fff;-webkit-font-smoothing:antialiased}
+.card{display:flex;flex-direction:column;height:100%;min-height:206px;padding:14px 18px;border:1px solid #a8966c;border-radius:16px;background:#181817;color:#fff;text-decoration:none;overflow:hidden}
+.card:hover{background:#22211e}
+.card:focus-visible{outline:2px solid #ead9b0;outline-offset:-4px}
+.top{display:flex;align-items:center;gap:8px}
+h1{margin-top:10px;font:700 21px/1.15 "Geist Sans",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result{margin-top:3px;font-size:13px;font-weight:500}
+.seen .result{color:#eb9279}
+.maybe .result{color:#dcb76f}
+.middle{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.score{white-space:nowrap}
+.score b{font:700 34px/1 "Geist Sans",system-ui,sans-serif;letter-spacing:-.03em}
+.why{max-width:36ch}
+.line{flex:0 1 120px;min-width:0}
+.line path{fill:none;stroke:#cbb88c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.line circle{fill:#cbb88c}
+.bar{height:5px;border-radius:99px;background:#ffffff26;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:#cbb88c}
+.seen .bar i{background:#eb9279}
+.maybe .bar i{background:#dcb76f}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:11px}

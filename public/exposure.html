@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum Exposure Index | VeilCheck</title>
+  <meta name="description" content="The amount held in large exchange wallets whose public keys have already been seen, updated daily.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#today">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main class="index">
+    <div class="head wrap">
+      <h1>Quantum Exposure Index</h1>
+      <p>The amount of money held in large exchange wallets whose public keys are already out in the open. VeilCheck adds it up once a day.</p>
+    </div>
+    <div class="panel">
+    <section id="today">
+      <div class="wrap">
+        <p id="waiting" role="status">Fetching the latest count…</p>
+        <div id="headline" hidden>
+          <p class="figure" id="figure"></p>
+          <p class="figure-text" id="figure-text"></p>
+          <div class="whole" id="whole" role="img"></div>
+          <ul class="legend" id="legend"></ul>
+          <p class="note" id="counted"></p>
+          <div class="actions">
+            <button type="button" id="save-index">Save image</button>
+            <a class="button quiet" id="share-index" target="_blank" rel="noopener noreferrer">Share on X</a>
+          </div>
+          <p class="note safety">Any wallet in use will normally have a seen key, and no publicly known computer is able to exploit one today. Don’t read this as a ranking of the safest exchanges.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="details" hidden>
+      <section class="part" id="map">
+        <div class="wrap">
+          <h2>Every wallet</h2>
+          <p id="map-text">Each circle is one wallet. The more it holds, the larger the circle. Point at one to see it, or press it to check it again.</p>
+          <div class="bubbles" id="bubbles"></div>
+          <ul class="legend" id="map-legend"></ul>
+        </div>
+      </section>
+
+      <section class="part" id="exchanges">
+        <div class="wrap">
+          <h2>By exchange</h2>
+          <p>Every bar divides the money we track at one exchange by whether the key behind it has been seen.</p>
+          <ul class="split" id="split"></ul>
+          <details class="numbers">
+            <summary>View the numbers</summary>
+            <div class="scroll">
+              <table>
+                <thead><tr><th scope="col">Exchange</th><th scope="col">Key seen</th><th scope="col">Key unseen</th><th scope="col">Smart contract</th><th scope="col">Total</th></tr></thead>
+                <tbody id="exchange-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="part" id="over-time">
+        <div class="wrap">
+          <h2>Over time</h2>
+          <p id="time-text"></p>
+          <div class="line" id="line" hidden></div>
+          <details class="numbers" id="day-numbers" hidden>
+            <summary>View the numbers</summary>
+            <table>
+              <thead><tr><th scope="col">Day</th><th scope="col">Behind seen keys</th></tr></thead>
+              <tbody id="day-rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </section>
+
+      <section class="part" id="wallets">
+        <div class="wrap">
+          <h2>Largest wallets</h2>
+          <p>Pick any wallet to check it again now.</p>
+          <table class="largest">
+            <thead><tr><th scope="col">Exchange</th><th scope="col">Wallet</th><th scope="col">Key</th><th scope="col">Value</th></tr></thead>
+            <tbody id="wallet-rows"></tbody>
+          </table>
+          <button type="button" class="quiet" id="more"></button>
+        </div>
+      </section>
+    </div>
+
+    <section class="part" id="counting">
+      <div class="wrap">
+        <h2>How we count it</h2>
+        <ul class="rows">
+          <li><h3>Which wallets</h3><p>Wallets that were listed as belonging to eight exchanges and held $1 million or more on 16 December 2026. We took the addresses from <a href="https://github.com/DefiLlama/DefiLlama-Adapters" target="_blank" rel="noopener noreferrer">DefiLlama’s public lists</a> and from lists published by Binance and Bitstamp.</p></li>
+          <li><h3>What we add up</h3><p>ETH plus the <a href="/docs#networks-and-tokens">main tokens VeilCheck reads</a>, on Robinhood Chain, Ethereum, Base, Arbitrum, Unichain and Linea. We leave out Bitcoin and other networks, so an exchange may hold more than you see here.</p></li>
+          <li><h3>Smart contracts</h3><p>A contract has no key of its own, so we list these separately. How safe they are comes down to their code and the wallets in control of them.</p></li>
+          <li><h3>What “unseen” means</h3><p>That address hasn’t sent a transaction that we could find. The exchange might still have exposed the key by signing a message, for instance to show that a wallet belongs to it.</p></li>
+        </ul>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice. None of the exchanges named here are connected to VeilCheck.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  <noscript><p class="wrap">Turn on JavaScript to see the index.</p></noscript>
+  </div>
+  <div class="tip" id="tip" aria-hidden="true" hidden></div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/exposure.js"></script>
+</body>
+</html>

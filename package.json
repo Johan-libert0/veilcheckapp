@@ -1,0 +1,30 @@
+{
+  "name": "veilcheck",
+  "version": "0.8.0",
+  "private": true,
+  "description": "Checks whether a wallet's public key has been revealed on-chain.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "build": "node build.js",
+    "key": "node src/key-shape.js",
+    "rehearsal": "node test/rehearsal.js",
+    "launch-check": "node src/launch-check.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.8.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "marked": "^18.4.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safer Send | VeilCheck</title>
+  <meta name="description" content="Check an address for mistakes and common scams before you send to it on Robinhood Chain.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#main">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main id="main">
+    <section class="token-start" id="send-check">
+      <div class="wrap">
+        <h1>Check it before you send it</h1>
+        <p class="lead">A transfer can’t be undone. Paste the address first, and we’ll look for typing mistakes, contracts, addresses that have never been used, and lookalikes of ones you’ve sent to before.</p>
+        <form class="check send-form" id="form" novalidate>
+          <label for="to">Send to</label>
+          <div class="field">
+            <input id="to" type="text" placeholder="Paste an address, 0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="form-msg form-note">
+          </div>
+          <div class="money" id="money" hidden>
+            <div><label for="amount">Amount</label><div class="field"><input id="amount" type="text" inputmode="decimal" placeholder="0.0" autocomplete="off" maxlength="60"></div></div>
+            <div><label for="asset">From your wallet</label><div class="field"><select id="asset"></select></div></div>
+          </div>
+          <button type="submit" id="submit">Check address</button>
+          <p id="form-msg" class="msg" role="alert"></p>
+          <p id="progress" class="bulk-progress" role="status"></p>
+        </form>
+        <p id="connect-note" class="note">You can check an address without a wallet. Connect one to compare it with your own history, and to send from here.</p>
+        <p id="form-note" class="note">We will never ask for a seed phrase or private key.</p>
+      </div>
+    </section>
+
+    <section class="token-result" id="result" tabindex="-1" aria-labelledby="r-title" hidden>
+      <div class="wrap">
+        <div class="token-box" id="box">
+          <h2 id="r-title"></h2>
+          <p class="soft" id="r-text"></p>
+          <ul class="findings" id="r-findings"></ul>
+        </div>
+        <div class="confirm" id="confirm" hidden>
+          <p id="c-what"></p>
+          <p class="addr spelled" id="c-to"></p>
+          <label class="tick"><input type="checkbox" id="c-sure"> <span>I’ve compared every part of this address with the one I was given</span></label>
+          <button type="button" class="go" id="send"><span id="send-label">Send with my wallet</span></button>
+        </div>
+        <p id="send-msg" class="say-msg" role="status"></p>
+        <p class="token-warning"><strong>Your wallet has the last word.</strong> VeilCheck fills in the transfer, and your own wallet shows it to you before anything moves. Check the address and the amount there too.</p>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wrap">
+        <h2>What we look for</h2>
+        <ul class="rows">
+          <li><h3>Lookalikes</h3><p>Scammers make addresses that start and end like one you’ve used, then hope you copy the wrong one from your history. We compare yours all the way through.</p></li>
+          <li><h3>Mistakes</h3><p>A wrong character, a token’s own contract, or an address nobody can use. Money sent to any of these is normally gone.</p></li>
+          <li><h3>First times</h3><p>We tell you when an address has never been used, when you haven’t sent tokens to it before, and when sending would reveal your own key.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wrap">
+        <h2>What we can’t tell you</h2>
+        <ul class="rows">
+          <li><h3>Who owns it</h3><p>An address has no name on it. If somebody sent it to you, confirm it another way, such as a phone call.</p></li>
+          <li><h3>Whether it’s honest</h3><p>We don’t keep a list of scammers. An address with nothing wrong here can still belong to one.</p></li>
+          <li><h3>Past sends of ETH</h3><p>Your history shows us tokens you’ve sent, but not plain ETH. A lookalike of an address you only sent ETH to won’t be caught.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  <noscript><p class="wrap">Turn on JavaScript to use this page.</p></noscript>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/send.js"></script>
+</body>
+</html>

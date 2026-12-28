@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulk Wallet Check | VeilCheck</title>
+  <meta name="description" content="Look up as many as 20 wallets together and receive all the results in a single signed report.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#bulk">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main>
+    <section class="token-start page-end" id="bulk">
+      <div class="wrap">
+        <h1>Check a group of wallets in one go</h1>
+        <p class="lead">Add up to 20 addresses and receive all the results in a single signed report. We look up each one on Robinhood Chain, Ethereum, Base, Arbitrum, Unichain and Linea.</p>
+        <form class="bulk" id="bulk-form" novalidate>
+          <label for="bulk-addresses">Wallet addresses (one on each line)</label>
+          <textarea id="bulk-addresses" rows="5" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="bulk-msg bulk-note"></textarea>
+          <div id="bulk-button"><button type="submit" id="bulk-submit"><span id="bulk-label">Check wallets</span></button></div>
+          <p id="bulk-msg" class="msg" role="alert"></p>
+          <p id="bulk-progress" class="bulk-progress" role="status"></p>
+        </form>
+        <table class="bulk-results" id="bulk-results" hidden>
+          <thead><tr><th scope="col">Wallet</th><th scope="col">Result</th><th scope="col">Score</th></tr></thead>
+          <tbody id="bulk-rows"></tbody>
+        </table>
+        <button type="button" id="bulk-download" hidden>Download signed report</button>
+        <p class="note bulk-note" id="bulk-note"><!-- before launch -->Anyone can do this once a day for free. Running more bulk checks is <a href="/rewards">a planned holder perk</a>. Checking one wallet at a time will remain free.<!-- end --><!-- after launch -->Reserved for VeilCheck holders. Start by <a href="/rewards">signing in on the Holders Rewards page</a>. Anyone can check one wallet at a time for free.<!-- end --></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="/site.js"></script>
+  <script type="module" src="/bulk.js"></script>
+</body>
+</html>

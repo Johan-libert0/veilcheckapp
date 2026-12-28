@@ -1,0 +1,132 @@
+/* The landing page only. Without landing.js, or with less motion asked for, the scenes are ordinary sections one after another. */
+.stage{position:relative;padding-top:6rem}
+.scene{position:relative;z-index:2;padding:clamp(3rem,8cqi,6rem) var(--gut);max-width:88rem;margin-inline:auto}
+.scene h1{font-size:clamp(2.6rem,min(5cqi,10svh),5.7rem);line-height:1}
+.scene h2{font-size:clamp(2rem,min(3.5cqi,7svh),3.8rem);line-height:1.1}
+.scene .text>p{max-width:36rem;margin-top:1.25rem;color:var(--soft);font-size:1rem}
+.scene .text>p.note{font-size:var(--t-note);color:var(--dim)}
+.scene .actions{margin-top:1.75rem}
+.middle .text{text-align:center;max-width:62rem;margin-inline:auto}
+.middle .text>p{margin-inline:auto}
+.middle .actions{justify-content:center}
+.side .text{max-width:38rem}
+.hero .text{max-width:47cqi}
+.hero .text>p{max-width:31rem}
+.wide .text{width:100%;max-width:64rem}
+#veil,.ghost{display:none}
+.aside{margin-top:2rem;font-size:var(--t-note);line-height:1.5}
+.aside+.aside{margin-top:.3rem}
+.scene .aside h2{display:inline;margin-right:.5rem;font:500 var(--t-note)/1.5 var(--sans);letter-spacing:0}
+.aside ul{display:inline;list-style:none;padding:0}
+.aside li{display:inline}
+.aside li:not(:last-child)::after{content:", "}
+.tiles{list-style:none;padding:0;margin-top:1.75rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.tiles a{display:block;height:100%;padding:1.3rem 1.4rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:#22211ecc;text-decoration:none;transition:border-color .15s,background-color .15s}
+.tiles a:hover{border-color:var(--pale);background:#2f2d28}
+.tiles p{margin-top:.35rem;font-size:var(--t-small);color:var(--soft)}
+.counts{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:1rem clamp(1.5rem,5cqi,4.5rem);margin-top:2rem}
+.counts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.counts dd{font:500 clamp(1.7rem,min(2.7cqi,5.6svh),2.9rem)/1.05 var(--big);color:var(--text);font-variant-numeric:tabular-nums}
+.counts dt{max-width:13rem;margin:.4rem auto 0;font-size:var(--t-note);line-height:1.35;color:var(--soft)}
+.proofs{list-style:none;padding:0;margin-top:1.5rem;color:var(--soft)}
+.proofs li{padding:.8rem 0;border-top:1px solid var(--line-strong)}
+.proofs strong{color:var(--text)}
+
+/* Held in place: each scene is laid over the last, and landing.js moves them with the scroll */
+.live.stage{height:calc(125svh*5 + 100svh);padding-top:0}
+.live .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live #veil{display:block;position:absolute;inset:0;width:100%;height:100%}
+.live .ghost{display:block;position:absolute;z-index:1;inset:0 0 auto;top:50%;margin-top:-.5em;font:500 min(48svh,16.6cqi)/1 var(--big);text-align:center;white-space:nowrap;letter-spacing:0;color:transparent;-webkit-text-stroke:1.5px #ffffff1f;pointer-events:none;will-change:transform}
+.live .scene{position:absolute;inset:0;max-width:none;display:grid;align-content:center;padding:4.5rem clamp(1.25rem,6cqi,6.5rem) 0;opacity:0;will-change:transform,opacity}
+.live .scene:first-of-type{opacity:1}
+.live .side .text{justify-self:start}
+@container (max-width:959.84px){
+  .live .scene{align-content:end;padding-bottom:6.25rem}
+  .live .middle .text{text-align:left;margin:0}
+  .live .middle .actions{justify-content:flex-start}
+  .live .middle .text>p{margin-inline:0}
+  .hero .text{max-width:none}
+  .aside{margin-top:1.1rem}
+  .aside+.aside{margin-top:.2rem}
+  .counts{justify-content:start;gap:1rem 1.25rem}
+  .counts dt{margin-left:0}
+  .scene h1{font-size:clamp(2.4rem,min(10.6cqi,6.4svh),4.6rem)}
+  .scene h2{font-size:clamp(1.65rem,min(7.2cqi,4.5svh),3.4rem)}
+}
+@container (max-width:544px){
+  .tiles{gap:.5rem}
+  .tiles h3{font-size:.875rem}
+  .tiles p{font-size:.86rem;line-height:1.35}
+  .scene .text>p{margin-top:.9rem;font-size:.95rem;line-height:1.45}
+  .scene .text>p.note,.counts dt{font-size:.86rem}
+  .counts{margin-top:1.25rem}
+  .counts dd{font-size:clamp(1.35rem,6.6cqi,2.1rem)}
+  .proofs{margin-top:1rem;font-size:.86rem}
+  .proofs li{padding:.55rem 0}
+  .scene .actions{margin-top:1.25rem}
+  .scene .button.large{min-height:3rem;padding:0 1.3rem}
+}
+
+/* Feature tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.tabs button{background:none;color:var(--soft)}
+.tabs button:not([aria-selected=true]):hover{background:#ffffff14}
+.tabs [aria-selected=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.feature{padding:clamp(1.4rem,3cqi,2.5rem);border-radius:var(--radius)}
+.feature h3{font:500 var(--t-box)/1.15 var(--big);letter-spacing:-.025em}
+.feature p{margin-top:.9rem;max-width:40rem;color:var(--soft)}
+.feature ul{list-style:none;padding:0;margin-top:1.25rem}
+.feature li{padding:.7rem 0;border-top:1px solid var(--line);color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.tabbed .feature{animation:swap .28s ease-out}}
+@keyframes swap{from{opacity:0;transform:translateX(18px)}}
+@container (min-width:960px){.tabbed .feature{min-height:23rem;display:flex;flex-direction:column}.tabbed .feature .actions{margin-top:auto;padding-top:1.5rem}}
+
+/* The steps of a check */
+.path{list-style:none;padding:0}
+.path li{padding-block:1.35rem;border-top:1px solid var(--line)}
+.path li:first-child{padding-top:0;border-top:0}
+.path h3{font-size:var(--t-sub)}
+.path p{margin-top:.35rem;color:var(--soft)}
+
+
+/* The last word */
+.end{padding-block:clamp(5rem,14cqi,11rem);text-align:center}
+.end h2{font-size:clamp(2.3rem,3.7cqi,4rem);line-height:1.04}
+.end .actions{justify-content:center;margin-top:2rem}
+
+/* Short screens, such as small laptops and phones with the browser's own bars showing: the same scenes, set tighter */
+@media(max-height:48rem){
+  .live .text>p,.live .proofs{font-size:1rem;line-height:1.4;margin-top:.8rem}
+  .live .text>p.note{font-size:.86rem;margin-top:.6rem}
+  .live .proofs li{padding:.5rem 0}
+  .live .actions{margin-top:1rem}
+  .live .button.large{min-height:2.75rem;font-size:1rem}
+  .live .tiles{margin-top:1rem}
+  .live .tiles p{line-height:1.35}
+  .live .counts{margin-top:1.1rem}
+}
+@media(max-height:48rem) and (max-width:60rem){
+  .live .scene{padding-bottom:4.75rem}
+  .live .text>p,.live .proofs{font-size:.9375rem}
+  .live .tiles p{font-size:.86rem}
+  .live .aside{margin-top:.7rem;font-size:.86rem}
+}
+
+/* With less motion asked for, the scenes are not held in place, and the first one shows a still picture of the key */
+@media(prefers-reduced-motion:reduce){
+  .hero{background:url(/key.webp) no-repeat right center/min(44cqi,34rem)}
+  @container (max-width:959.84px){.hero{padding-top:min(52cqi,20rem);background-position:center top;background-size:min(88cqi,34rem)}}
+}
+
+/* Headings that unfold letter by letter (fold.js) */
+.folds>[aria-hidden]{display:block}
+.fold-word{white-space:nowrap}
+.fold-word,.fold-word>span,.fold-letter{display:inline-block}
+.fold-word>span{perspective:700px}
+.fold-letter{position:relative;transform-origin:50% 0}
+.fold-letter[data-fold]{backface-visibility:hidden}
+.fold-letter[data-fold]::after{content:attr(data-char);position:absolute;inset:0;-webkit-text-fill-color:#0000;background:linear-gradient(#00000094,#00000038 42%,#ffffff42) text;opacity:var(--crease,0);pointer-events:none}
+
+/* The cloth is bright, and nothing covers it. Only a soft shadow close round the letters keeps the words readable. */
+.live .text :is(h1,h2){text-shadow:0 0 2px #000000a6,0 2px 10px #0000008c}
+.live .text :is(p,li,dt,dd,.button),.home .top:not(.past) :is(.word,.button){font-weight:500;text-shadow:0 0 1px #000,0 0 3px #000000f2,0 0 6px #000000cc}

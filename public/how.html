@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works | VeilCheck</title>
+  <meta name="description" content="How keys are revealed, how we work out the score, and answers to the questions we hear most.">
+  <meta name="theme-color" content="#181817">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- preview -->
+</head>
+<body>
+  <a class="skip" href="#how">Jump to the content</a>
+  <!-- top bar -->
+  <div class="page">
+
+  <main>
+    <div class="head wrap">
+      <h1>How it works</h1>
+      <p>How keys are revealed, how we work out the score, and answers to the questions we hear most.</p>
+    </div>
+    <div class="panel">
+    <section class="part" id="how">
+      <div class="wrap">
+        <h2>How a key is revealed</h2>
+        <p>An address and a public key are two different things. Your key stays out of sight until your wallet sends something for the first time.</p>
+        <ol class="rows">
+          <li><h3>Before your first send</h3><p>All the chain has is your address: a scrambled fingerprint made from your public key.</p></li>
+          <li><h3>Your first transaction</h3><p>This puts the key itself on record, and every copy of the chain stores it. There’s no way to take it back.</p></li>
+          <li><h3>Today</h3><p>There’s no harm in that. No machine known to the public can work backwards from a public key to its private key.</p></li>
+          <li><h3>One day</h3><p>A large and reliable quantum computer could do it, with a method known as Shor’s algorithm. When one will exist is anyone’s guess.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="part" id="score">
+      <div class="wrap">
+        <h2>How we work out the score</h2>
+        <p>Scores go up to 100 and cover one thing only: future quantum exposure. Scams, bad approvals and stolen seed phrases aren’t part of it, and those are much bigger dangers today.</p>
+        <table class="points">
+          <thead><tr><th scope="col">What we find</th><th scope="col">Points</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Key seen on at least one network</th><td>60</td></tr>
+            <tr><th scope="row">At least $1 behind a seen key</th><td>+10</td></tr>
+            <tr><th scope="row">At least $250</th><td>+20</td></tr>
+            <tr><th scope="row">At least $2,500</th><td>+30</td></tr>
+            <tr><th scope="row">At least $25,000</th><td>+40</td></tr>
+            <tr><th scope="row">Key not seen in any place we checked</th><td>5 altogether</td></tr>
+          </tbody>
+        </table>
+        <p class="note points-note">We count only the highest value step that applies.</p>
+      </div>
+    </section>
+
+    <section class="part" id="questions">
+      <div class="wrap">
+        <h2>Common questions</h2>
+        <p>Quick answers on what the check does and where it stops. You’ll find more detail in the <a href="/docs">Docs</a>.</p>
+        <div class="questions">
+        <details><summary>Is there a quantum computer behind this?</summary><p>No. VeilCheck reads normal, public blockchain data. Quantum computers are the subject here, not what it runs on.</p></details>
+        <details><summary>My key was seen. Could I lose my money?</summary><p>No publicly known quantum computer can take it today. A seen key is true of every wallet that has ever sent a transaction. Think about it mainly for savings you expect to leave alone for many years.</p></details>
+        <details><summary>Why does a sighting on one network count on the rest?</summary><p>On Robinhood Chain, Ethereum, Base, Arbitrum, Unichain, Linea and networks like them, one key controls the same address. Once any of them reveals it, it’s known for them all.</p></details>
+        <details><summary>Does Robinhood run VeilCheck?</summary><p>No. VeilCheck is independent, and made for people who use Robinhood Chain. It isn’t run or endorsed by Robinhood.</p></details>
+        <details><summary>What might you miss?</summary><p>We look at six networks, and count ETH along with a few large tokens: USDC, USDT, USDG, USDe, DAI, WETH, WBTC and cbBTC, depending on the network. Your key can also be revealed when you sign a message in an app, and that leaves no transaction behind. So “unseen” only means we didn’t see it where we looked.</p></details>
+        <details><summary>Is my address stored?</summary><p>We don’t store it for a check, a bulk check or a signed report. The result stays in our server’s memory for a minute or two, and public network providers receive the address so it can be looked up.</p></details>
+        <details><summary>Do I need to sign something?</summary><p><!-- before launch -->Not to check anything. Cancelling an approval or sending is a transaction, and you approve each one in your own wallet. The holder perks we’re planning would also ask you for a free message proving the wallet belongs to you.<!-- end --><!-- after launch -->Not to check anything. Cancelling an approval or sending is a transaction, and you approve each one in your own wallet. For holder perks, you sign a free message proving the wallet belongs to you.<!-- end --> Signing that message moves no money and approves no spending. We only ask when your key has already been seen, since a signature could expose one that hasn’t. <a href="/docs#holder-access">How holder access works</a></p></details>
+        <details><summary>What does a signed report do?</summary><p>It’s a small file with your result inside, signed using ML-DSA-65 and SLH-DSA, two signature standards built to resist quantum computers. We also send its fingerprint to be recorded on Bitcoin, as evidence of when it existed. Anyone is able to <a href="/verify">check the file</a> and confirm that it came from VeilCheck and hasn’t been edited. It isn’t proof of who owns the wallet.</p></details>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>VeilCheck works from public records. Treat it as information, not as financial or security advice.</p>
+      <!-- pages -->
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>
